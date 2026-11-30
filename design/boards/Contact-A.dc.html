@@ -23,12 +23,12 @@ a:hover{color:#000000}
 .drawer.open a{opacity:1;transform:none}
 .drawer.open a:nth-child(2){transition-delay:50ms}
 .drawer.open a:nth-child(3){transition-delay:100ms}
-.burger line{stroke:#FFFFFF;transition:transform 350ms cubic-bezier(.3,.7,.2,1),opacity 200ms ease;transform-box:fill-box;transform-origin:50% 50%}
+.burger line{stroke:#1E1E1C;transition:transform 350ms cubic-bezier(.3,.7,.2,1),opacity 200ms ease;transform-box:fill-box;transform-origin:50% 50%}
 .ico[aria-expanded="true"] .burger .l1{transform:translateX(7px) rotate(24deg)}
 .ico[aria-expanded="true"] .burger .l2{opacity:0}
 .ico[aria-expanded="true"] .burger .l3{transform:translateX(-7px) rotate(-66deg)}
-.nb{color:#A9A9B0;text-decoration:none;white-space:nowrap;transition:color 200ms ease}
-.nb:hover,.nb:focus-visible,.nb.on{color:#FFFFFF}
+.nb{color:#55554F;text-decoration:none;white-space:nowrap;transition:color 200ms ease}
+.nb:hover,.nb:focus-visible,.nb.on{color:#1E1E1C}
 .icons a{opacity:0;transform:translateY(-6px);transition:opacity 250ms ease,transform 300ms cubic-bezier(.3,.7,.2,1)}
 .icons.on a{opacity:1;transform:none}
 .icons.on a:nth-child(2){transition-delay:50ms}
@@ -48,9 +48,8 @@ a:focus-visible::before,button:focus-visible::before{content:"";position:absolut
 @keyframes hdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-12px)}}
 .hdrBack{transition:opacity 200ms ease}
 .hdrBack:hover{opacity:0.6}
-.hdrBack line{stroke:#FFFFFF}
-/* header "///" + its words flip light / dark with what is behind them (difference blend), so they stay visible over the blob (Nov 20) */
-.hflip{mix-blend-mode:difference}
+.hdrBack line{stroke:#1E1E1C}
+/* header "///", back arrow and menu words stay solid ink on contact (desktop, Nov 29, Ben) */
 @media (prefers-reduced-motion: reduce){.burger line,.drawer a,.icons a{transition:none}.hbreathe,.hdrift{animation:none}}
 </style>
 </helmet>
@@ -83,25 +82,19 @@ a:focus-visible::before,button:focus-visible::before{content:"";position:absolut
 <filter id="pGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0.10 0"></feColorMatrix></filter>
 <!-- inversion masks: the homepage blob's body (same shape, same movement, scaled down) decides where the illustration flips -->
 <filter id="softEdgeH" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"></feGaussianBlur></filter>
-<mask id="inBlob" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900"><g transform="{{h_place}}"><g style="transform: {{h_bodyT}}; transform-box: fill-box; transform-origin: 50% 50%; transition: transform 1100ms cubic-bezier(.2,.7,.2,1)"><g class="hbreathe"><path d="{{h_midPath}}" fill="#fff" filter="url(#softEdgeH)"></path></g></g></g></mask>
-<mask id="outBlob" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900"><rect width="1440" height="900" fill="#fff"></rect><g transform="{{h_place}}"><g style="transform: {{h_bodyT}}; transform-box: fill-box; transform-origin: 50% 50%; transition: transform 1100ms cubic-bezier(.2,.7,.2,1)"><g class="hbreathe"><path d="{{h_midPath}}" fill="#000" filter="url(#softEdgeH)"></path></g></g></g></mask>
+<mask id="inBlob" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900"><g transform="{{h_place}}"><g class="hbreathe"><path d="{{h_midPath}}" fill="#fff" filter="url(#softEdgeH)"></path></g></g></mask>
+<mask id="outBlob" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900"><rect width="1440" height="900" fill="#fff"></rect><g transform="{{h_place}}"><g class="hbreathe"><path d="{{h_midPath}}" fill="#000" filter="url(#softEdgeH)"></path></g></g></mask>
 </defs>
 
-<!-- the homepage blob (same shape, movement and endless colour shift), scaled down and set beneath the icons -->
+<!-- the homepage blob (same shape and endless morph and colour shift), scaled down and set beneath the icons. on contact it moves on its own (Nov 29, Ben): no cursor pull, so the cursor only plays with the glass wordmark -->
 <g transform="{{h_place}}">
-<g style="transform: {{h_haloT}}; transform-box: fill-box; transform-origin: 50% 50%; transition: transform 1400ms cubic-bezier(.2,.7,.2,1)">
 <g class="hdrift">
 <path d="{{h_haloPath}}" fill="{{h_halo}}" filter="url(#grainBlurXL)" opacity="0.95"></path>
 <path d="{{h_accentPath}}" fill="{{h_accent}}" filter="url(#grainBlurL)" opacity="0.9"></path>
 </g>
-</g>
-<g style="transform: {{h_bodyT}}; transform-box: fill-box; transform-origin: 50% 50%; transition: transform 1100ms cubic-bezier(.2,.7,.2,1)">
 <g class="hbreathe">
 <path d="{{h_midPath}}" fill="{{h_mid}}" filter="url(#grainBlurL)"></path>
-<g style="transform: {{h_coreT}}; transform-box: fill-box; transform-origin: 50% 50%; transition: transform 900ms cubic-bezier(.2,.7,.2,1)">
 <path d="{{h_corePath}}" fill="{{h_core}}" filter="url(#grainBlurM)"></path>
-</g>
-</g>
 </g>
 </g>
 
@@ -116,12 +109,14 @@ a:focus-visible::before,button:focus-visible::before{content:"";position:absolut
 <rect width="1440" height="900" filter="url(#pGrain)"></rect>
 </svg>
 
+<!-- clear glass wordmark (Nov 29, Ben; from the 3d thread's handoff and its WM-Arrange board): copy / writer / creative stacked on three lines leaning with the site's 16.7°, in clear glass, static on the blob's upper-right edge where the body fades into the halo. cursor travel over the page spins it; every 350px the words swap places round a 3d axis, and when the cursor stops it settles readable in a new order. it bends this blob (its own colours, shapes and pull) through the letters, rests in a gentle 3/4 view, and spins a new way each turn as the cursor moves over it. decorative: no focus, no pointer events of its own -->
+<canvas ref="{{gw_setCanvas}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: block; pointer-events: none"></canvas>
 <div data-pscroll="1" style="position: absolute; inset: 0; z-index: auto; overflow-y: auto; display: grid; grid-template-rows: auto auto 1fr">
 <!-- scroll paging (desktop, Nov 24, Ben): contact is the end of the chain going down; scrolling / swiping up (or ↑ / page up) goes back to about. hidden hand-off link: -->
 <a data-next="prev" href="About-A.dc.html" tabindex="-1" aria-hidden="true" style="display: none">previous</a>
 <header style="height: 11vh; min-height: 72px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 4vw">
 <a class="lnk" href="Bloburblur.dc.html" aria-label="Ben Weiller — home" style="display: inline-block; font-family: 'Dirtbag TM', 'Inter', sans-serif; font-size: 44px; line-height: 1; letter-spacing: 0.03em; position: relative; top: 9px; text-decoration: none; color: #1E1E1C">BEN WEILLER</a>
-<div class="hflip" style="display: flex; align-items: center; gap: 26px">
+<div style="display: flex; align-items: center; gap: 26px">
 <nav id="hdrMenuG" aria-label="Main" class="drawer {{openClsG}}" style="display: flex; gap: 28px; align-items: center; font-size: 13px; line-height: 1; visibility: {{drawerVisG}}">
 <a class="nb" href="Menu-Blob-Bold.dc.html" tabindex="{{tabG}}">/work</a>
 <a class="nb" href="https://www.instagram.com/un_finished_lines/" target="_blank" rel="noopener" tabindex="{{tabG}}">/@un_finished_lines</a>
@@ -203,9 +198,16 @@ class Component extends DCLogic {
     window.removeEventListener('wheel', this.psWheel); window.removeEventListener('touchstart', this.psTs);
     window.removeEventListener('touchend', this.psTe); window.removeEventListener('keydown', this.psKey);
   }
-  constructor(props) { super(props); this.hph = []; for (let i = 0; i < 400; i++) this.hph.push(Math.random() * Math.PI * 2); this.state = { hmx: 0, hmy: 0, htravel: 0, style: 2, subject: 0, openG: false, seed: Math.floor(Math.random() * 1e6), mx: null, my: null, travel: 0 }; this.pend = null; this.raf = null; }
-  componentDidMount() { this.psMount(); }
-  componentWillUnmount() { this.psUnmount(); cancelAnimationFrame(this.raf); }
+  constructor(props) { super(props); this.hph = []; for (let i = 0; i < 400; i++) this.hph.push(Math.random() * Math.PI * 2); this.state = { htravel: 0, style: 2, subject: 0, openG: false, seed: Math.floor(Math.random() * 1e6), mx: null, my: null, travel: 0 }; this.pend = null; this.raf = null; }
+  componentDidMount() {
+    this.psMount();
+    // on contact the blob moves on its own (Nov 29, Ben): its morph and colour wander run on time, about 85 units a second, the pace of an easy cursor
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t0 = performance.now();
+    const tick = (now) => { this.hRaf = requestAnimationFrame(tick); if (now - (this.hLastT || 0) < 33) return; this.hLastT = now; this.setState({ htravel: (now - t0) / 1000 * 85 }); };
+    this.hRaf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() { this.psUnmount(); cancelAnimationFrame(this.raf); cancelAnimationFrame(this.gwRaf); cancelAnimationFrame(this.hRaf); }
   rng(seed) {
     let a = seed >>> 0;
     return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -251,24 +253,24 @@ class Component extends DCLogic {
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-  hblob(r, key, cx, cy, rx, ry, rot, wobble, n, t) {
-    const pts = [];
+  // a layer's lobes (k = 2..6): [amplitude, phase] each, wandering with t; the svg outline and the glass both read them
+  hharm(r, key, wobble, t) {
     const harm = [];
     for (let k = 2; k <= 6; k++) {
       const extra = k === 6;
       const a0 = extra ? 0 : (r() * 2 - 1) * wobble / (k * 0.7), p0 = extra ? 0 : r() * Math.PI * 2;
       const kk = key * 10 + k;
-      harm.push({
-        k: k,
-        a: (extra ? 0 : a0 * (1 + 0.45 * Math.sin(k * 1.7)) + 0.06 * Math.sin(k) / k) * (1 + 0.7 * this.hn(kk, t)) + (0.16 / k) * this.hn(kk + 50, t * 1.3),
-        p: p0 + 2.6 * this.hn(kk + 100, t * 0.8)
-      });
+      harm.push([(extra ? 0 : a0 * (1 + 0.45 * Math.sin(k * 1.7)) + 0.06 * Math.sin(k) / k) * (1 + 0.7 * this.hn(kk, t)) + (0.16 / k) * this.hn(kk + 50, t * 1.3), p0 + 2.6 * this.hn(kk + 100, t * 0.8)]);
     }
+    return harm;
+  }
+  // the outline's radius factor at an angle (before the turn): 1 plus its lobes
+  hout(harm, th) { let f = 1; harm.forEach((h, i) => { f += h[0] * Math.sin((i + 2) * th + h[1]); }); return Math.max(0.35, f); }
+  hblob(harm, cx, cy, rx, ry, rot, n) {
+    const pts = [];
     for (let i = 0; i < n; i++) {
       const th = (i / n) * Math.PI * 2;
-      let f = 1;
-      harm.forEach((h) => { f += h.a * Math.sin(h.k * th + h.p); });
-      f = Math.max(0.35, f);
+      const f = this.hout(harm, th);
       const x = Math.cos(th) * rx * f, y = Math.sin(th) * ry * f;
       const c = Math.cos(rot), s = Math.sin(rot);
       pts.push([cx + x * c - y * s, cy + x * s + y * c]);
@@ -287,37 +289,260 @@ class Component extends DCLogic {
     s = Math.max(0, Math.min(100, s)); l = Math.max(0, Math.min(100, l));
     return 'hsl(' + h.toFixed(1) + ',' + s.toFixed(1) + '%,' + l.toFixed(1) + '%)';
   }
-  hmove(e, cx, cy) {
-    const b = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX, y = e.clientY;
-    let d = 0;
-    if (this.hlast) d = Math.hypot(x - this.hlast[0], y - this.hlast[1]);
-    this.hlast = [x, y];
-    const cxp = b.left + b.width * (cx / 1440), cyp = b.top + b.height * (cy / 900);
-    this.hpending = {
-      mx: Math.max(-1, Math.min(1, (x - cxp) / (b.width * 0.5))),
-      my: Math.max(-1, Math.min(1, (y - cyp) / (b.height * 0.5))),
-      add: Math.min(d, 80) + (this.hpending ? this.hpending.add : 0)
-    };
-    if (!this.hraf) {
-      this.hraf = requestAnimationFrame(() => {
-        this.hraf = null;
-        const p = this.hpending; this.hpending = null;
-        if (p) this.setState({ hmx: p.mx, hmy: p.my, htravel: (this.state.htravel || 0) + p.add });
-      });
+  // ── clear glass wordmark: copy/writer/creative, stacked (Nov 29, Ben; from the 3d thread's WM-Arrange) ──
+  // 'hsl(h,s%,l%)' or '#RRGGBB' → [r, g, b] in 0..1
+  gwRgb(c) {
+    if (c[0] === '#') return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+    const v = c.match(/[\d.]+/g).map(Number), h = v[0] / 360, s = v[1] / 100, l = v[2] / 100;
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    const f = (t) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 0.5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+    return [f(h + 1 / 3), f(h), f(h - 1 / 3)];
+  }
+  gwMul(a, b) { const o = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) o.push(a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j]); return o; }
+  gwRx(t) { const c = Math.cos(t), s = Math.sin(t); return [1, 0, 0, 0, c, -s, 0, s, c]; }
+  gwRy(t) { const c = Math.cos(t), s = Math.sin(t); return [c, 0, s, 0, 1, 0, -s, 0, c]; }
+  gwRot(a, t) { const c = Math.cos(t), s = Math.sin(t), C = 1 - c, x = a[0], y = a[1], z = a[2];
+    return [c + x * x * C, x * y * C - z * s, x * z * C + y * s, y * x * C + z * s, c + y * y * C, y * z * C - x * s, z * x * C - y * s, z * y * C + x * s, c + z * z * C]; }
+  // cursor travel anywhere in the page's negative space spins it (Nov 29, Ben); over the copy, links and header controls it rests.
+  // every 350px of travel the words swap places (once the last swap has settled). reduced motion: the cursor moves nothing, so it stays still in its starting order
+  gwMove(e) {
+    const m = this.gwM;
+    if (!m || this.gwReduce) return;
+    const open = !(e.target.closest && e.target.closest('a, button, p, h1, nav'));
+    if (open && this.gwLast) {
+      const d = Math.hypot(e.clientX - this.gwLast[0], e.clientY - this.gwLast[1]), now = (performance.now() - this.gwT0) / 1000;
+      m.settle = null; m.travel += d; m.moved = now;
+      m.acc += d;
+      if (m.acc > 350 && now - m.swapAt > 1.1) { m.acc = 0; this.gwSwap(now); }
     }
+    this.gwLast = open ? [e.clientX, e.clientY] : null;
+  }
+  gwEdt1(f, n, d, v, z) {
+    let k = 0; v[0] = 0; z[0] = -1e20; z[1] = 1e20;
+    for (let q = 1; q < n; q++) { let s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); while (s <= z[k]) { k--; s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); } k++; v[k] = q; z[k] = s; z[k + 1] = 1e20; }
+    k = 0; for (let q = 0; q < n; q++) { while (z[k + 1] < q) k++; d[q] = (q - v[k]) * (q - v[k]) + f[v[k]]; }
+  }
+  gwEdt(grid, NX, NY) {
+    const n = Math.max(NX, NY), f = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1);
+    for (let x = 0; x < NX; x++) { for (let y = 0; y < NY; y++) f[y] = grid[y * NX + x]; this.gwEdt1(f, NY, d, v, z); for (let y = 0; y < NY; y++) grid[y * NX + x] = d[y]; }
+    for (let y = 0; y < NY; y++) { for (let x = 0; x < NX; x++) f[x] = grid[y * NX + x]; this.gwEdt1(f, NX, d, v, z); for (let x = 0; x < NX; x++) grid[y * NX + x] = d[x]; }
+  }
+  // each word and the slash as its own distance map (x ±128, y ±32 units, centred on its own width), in the blurb's type (Inter 500), sized so the words and slashes laid end to end measure 240 units
+  gwBuild() {
+    const gl = this.gwGl, c0 = document.createElement('canvas').getContext('2d');
+    c0.font = '500 100px Inter, system-ui, sans-serif';
+    const w = this.gwWords.map((t) => c0.measureText(t).width), sl = c0.measureText('/').width, f = 240 / (w[0] + w[1] + w[2] + 2 * sl);
+    this.gwWd = { words: w.map((x) => x * f), slash: sl * f, fs: 100 * f };
+    this.gwTex = this.gwWords.concat(['/']).map((t) => {
+      const NX = 1024, NY = 256, U = 256 / NX, cv = document.createElement('canvas');
+      cv.width = NX; cv.height = NY;
+      const c = cv.getContext('2d');
+      c.setTransform(NX / 256, 0, 0, NX / 256, NX / 2, NY / 2);
+      c.font = '500 ' + this.gwWd.fs + 'px Inter, system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#000';
+      c.fillText(t, 0, 0);
+      const a = c.getImageData(0, 0, NX, NY).data, gin = new Float64Array(NX * NY), gout = new Float64Array(NX * NY);
+      for (let k = 0; k < NX * NY; k++) { const inside = a[k * 4 + 3] > 127; gout[k] = inside ? 0 : 1e20; gin[k] = inside ? 1e20 : 0; }
+      this.gwEdt(gout, NX, NY); this.gwEdt(gin, NX, NY);
+      const out = new Float32Array(NX * NY);
+      for (let k = 0; k < NX * NY; k++) out[k] = (gout[k] > 0 ? Math.sqrt(gout[k]) - 0.5 : -(Math.sqrt(gin[k]) - 0.5)) * U;
+      const tx = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, NX, NY, 0, gl.RED, gl.FLOAT, out);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((q) => gl.texParameteri(gl.TEXTURE_2D, q, gl.LINEAR));
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((q) => gl.texParameteri(gl.TEXTURE_2D, q, gl.CLAMP_TO_EDGE));
+      return tx;
+    });
+  }
+  // where each word and each slash sit for an order (units; y up): always the stack, three lines left-aligned, the first two ending in a slash,
+  // each line one step (line height × tan 16.7°) right of the line below, centred on the widest line
+  gwLayout(order) {
+    const W = this.gwWd.words, S = this.gwWd.slash, LH = this.gwWd.fs * 1.18, step = LH * Math.tan(16.7 * Math.PI / 180), word = [], slash = [];
+    const widest = Math.max(...order.map((i, k) => W[i] + (k < 2 ? S : 0) + step * (2 - k))), x0 = -widest / 2;
+    order.forEach((i, k) => {
+      const y = LH * (1 - k), xl = x0 + step * (2 - k);
+      word[i] = [xl + W[i] / 2, y, 0];
+      if (k < 2) slash.push([xl + W[i] + S / 2, y, 0]);
+    });
+    return { word: word, slash: slash };
+  }
+  // a swap: the words regroup like icons on a 3d touchscreen swiped round one central axis, chosen fresh each time: around (front to back), over (like a wheel) or a tilted mix; either way round
+  gwSwap(time) {
+    const m = this.gwM, R = Math.random, old = m.order.join();
+    let n = m.order;
+    while (n.join() === old) { n = m.order.slice(); for (let i = 2; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [n[i], n[j]] = [n[j], n[i]]; } }
+    m.prev = m.order; m.order = n; m.swapAt = time;
+    const k = Math.floor(R() * 3);
+    m.ax = k === 0 ? [1, 0] : k === 1 ? [0, 1] : [0.7, 0.7]; m.sense = R() < 0.5 ? -1 : 1;
+  }
+  // each piece this frame: its centre (x, y, z) and its turn (a 3×3, piece → mark), mid-swap or at rest
+  gwPieces(time) {
+    const m = this.gwM, A = this.gwLayout(m.prev), Bl = this.gwLayout(m.order), P = [], M = [], DUR = 0.95, I = [1, 0, 0, 0, 1, 0, 0, 0, 1], ax = m.ax || [0, 0];
+    const ease = (q) => { q = Math.max(0, Math.min(1, q)); return q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2; };
+    this.gwWords.forEach((t, i) => {
+      // each word sets off a beat after the one before it (in the old order), swings round the axis, turns along its arc, then settles flat
+      const e = ease((time - m.swapAt - 0.07 * m.prev.indexOf(i)) / DUR), a0 = A.word[i], a1 = Bl.word[i];
+      const dx = (a1[0] - a0[0]) + (a1[1] - a0[1]) * 0.6;
+      const arc = Math.sin(Math.PI * e), dir = Math.abs(dx) < 0.5 ? 0 : Math.sign(dx) * m.sense, reach = 18 + Math.min(1, Math.abs(dx) / 140) * 30;
+      P.push(a0[0] + (a1[0] - a0[0]) * e, a0[1] + (a1[1] - a0[1]) * e + ax[1] * dir * reach * 0.8 * arc + (dir === 0 ? 4 * arc : 0), a0[2] + (a1[2] - a0[2]) * e + ax[0] * dir * reach * arc);
+      M.push(...this.gwMul(this.gwRy(ax[0] * dir * 0.9 * arc), this.gwRx(-ax[1] * dir * 0.9 * arc)));
+    });
+    const es = ease((time - m.swapAt - 0.1) / DUR);
+    [0, 1].forEach((q) => { const s0 = A.slash[q], s1 = Bl.slash[q]; P.push(s0[0] + (s1[0] - s0[0]) * es, s0[1] + (s1[1] - s0[1]) * es, 0); M.push(...I); });
+    return { P: P, M: M };
+  }
+  gwSetup(cv) {
+    const gl = cv.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true });
+    if (!gl) return;
+    this.gwGl = gl;
+    this.gwReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+    this.gwWords = ['copy', 'writer', 'creative'];
+    this.gwM = { x: 0, y: 0, S: 0, at: null, travel: 0, acc: 0, moved: 0, settle: null, order: [0, 1, 2], prev: [0, 1, 2], swapAt: -1e9 };
+    const d = Math.SQRT1_2;
+    this.gwAxes = [[0, 1, 0], [1, 0, 0], [0, -1, 0], [d, d, 0], [-1, 0, 0], [-d, d, 0]];
+    const VS = '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    // the blob under the glass, redrawn locally: page background, halo, accent, body, core as soft ellipses (page px), edges scattered into grain
+    const FS = `#version 300 es
+precision highp float;
+uniform float uDpr; uniform vec2 uOrigin; uniform float uHpx; uniform vec3 uCol[5]; uniform vec3 uLC[4]; uniform vec3 uLR[4]; uniform vec2 uLH[20];
+uniform vec3 uRect; uniform mat3 uR; uniform sampler2D t0; uniform sampler2D t1; uniform sampler2D t2; uniform sampler2D t3;
+uniform vec3 uP[5]; uniform mat3 uM[5];
+out vec4 o;
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+// a layer: its turned ellipse, and its outline (1 plus its five lobes) at this angle
+float lay(vec2 q,int i){ q-=uLC[i].xy; float c=cos(uLC[i].z),s=sin(uLC[i].z); q=vec2(c*q.x+s*q.y,-s*q.x+c*q.y)/uLR[i].xy;
+  float th=atan(q.y,q.x), f=1.;
+  for(int k=0;k<5;k++){ vec2 h=uLH[i*5+k]; f+=h.x*sin(float(k+2)*th+h.y); }
+  return 1.-smoothstep(uLR[i].z,1.,length(q)/max(.35,f)); }
+vec3 bgAt(vec2 px){
+  vec2 q=px+(vec2(hash(px*1.7),hash(px*1.7+5.3))-.5)*14.;
+  vec3 c=uCol[0];
+  c=mix(c,uCol[1],.95*lay(q,0)); c=mix(c,uCol[2],.9*lay(q,1)); c=mix(c,uCol[3],lay(q,2)); c=mix(c,uCol[4],lay(q,3));
+  return c;
+}
+vec3 grain(vec3 c,vec2 fc){ float g=hash(fc*1.37+3.)*.6+hash(floor(fc*.5)+9.)*.4; return mix(c,vec3(.3),.06*g); }
+float sd2(sampler2D t,vec2 p){ vec2 q=clamp(p,vec2(-127.,-31.),vec2(127.,31.)); return texture(t,(q+vec2(128.,32.))/vec2(256.,64.)).r+length(p-q); }
+// glass 6 deep, with 1-unit softened edges (the original BW glass, scaled to the lettering)
+float slab(float d,float z){ vec2 w=vec2(d+1.,abs(z)-2.); return min(max(w.x,w.y),0.)+length(max(w,0.))-1.; }
+// the three words and two slashes, each its own piece: moved to its place and turned back by its own turn
+float sdM(vec3 p){ float d=1e9;
+  for(int i=0;i<5;i++){ vec3 q=uM[i]*(p-uP[i]); vec2 f=vec2(q.x,-q.y);
+    float s=i==0?sd2(t0,f):i==1?sd2(t1,f):i==2?sd2(t2,f):sd2(t3,f); d=min(d,slab(s,q.z)); }
+  return d; }
+// how far a point on the glass is from an edge (0 on the rims of the faces), for the glint
+float edgeD(vec3 p){ float b=1e9;
+  for(int i=0;i<5;i++){ vec3 q=uM[i]*(p-uP[i]); vec2 f=vec2(q.x,-q.y);
+    float s=i==0?sd2(t0,f):i==1?sd2(t1,f):i==2?sd2(t2,f):sd2(t3,f); b=min(b,max(abs(s),abs(abs(q.z)-3.))); }
+  return b; }
+vec3 nM(vec3 p){ vec2 e=vec2(.03,-.03); return normalize(e.xyy*sdM(p+e.xyy)+e.yyx*sdM(p+e.yyx)+e.yxy*sdM(p+e.yxy)+e.xxx*sdM(p+e.xxx)); }
+const float D=520.;
+const vec3 Lv=vec3(-.557,.658,.506);
+vec3 env(vec3 rv){ return mix(vec3(.8),vec3(1.),smoothstep(-.3,.9,rv.y))+vec3(1.)*pow(max(dot(rv,Lv),0.),40.)*1.3; }
+void main(){
+  vec2 fc=gl_FragCoord.xy; vec2 px=uOrigin+vec2(fc.x,uHpx-fc.y)/uDpr;
+  float k=uRect.z;
+  vec3 ro=vec3(0.,0.,D), rdv=normalize(vec3((px.x-uRect.x)/k,-(px.y-uRect.y)/k,0.)-ro);
+  vec3 O=ro*uR, rd=rdv*uR, Lo=Lv*uR;
+  // march only where the ray crosses the box the stack can reach (its lines, plus room for the swaps' arcs); every other pixel is clear at once
+  vec3 bx=vec3(150.,90.,60.), inv=1./rd, t1=(-bx-O)*inv, t2=(bx-O)*inv, tn=min(t1,t2), tf=max(t1,t2);
+  float t=max(max(tn.x,tn.y),tn.z), tEnd=min(min(tf.x,tf.y),tf.z); bool hit=false;
+  if(tEnd<t||tEnd<0.){ o=vec4(0.); return; }
+  for(int i=0;i<120;i++){ float d=sdM(O+rd*t); if(d<.015){ hit=true; break; } t+=d; if(t>tEnd) break; }
+  if(!hit){ o=vec4(0.); return; }
+  vec3 p=O+rd*t, n=nM(p), nv=uR*n;
+  float F=.04+.96*pow(1.-max(dot(n,-rd),0.),5.);
+  // clear glass: the blob behind, bent most at the edges and barely softened; no tint
+  vec2 b=px-nv.xy*vec2(-1.,1.)*(10.+22.*(1.-abs(nv.z))); vec3 bb=vec3(0.);
+  for(int i=0;i<4;i++){ float a=float(i)*1.5708+.6; bb+=bgAt(b+vec2(cos(a),sin(a))*2.); }
+  bb*=.25;
+  vec3 col=bb*(.94+.1*max(dot(n,Lo),0.));
+  col*=1.-.18*smoothstep(.35,.05,abs(nv.z));
+  col=mix(col,env(uR*reflect(rd,n)),F*.9);
+  col+=vec3(.06)*pow(max(dot(reflect(-Lo,n),-rd),0.),6.);
+  // no outlines: only a faint glint on the edges that face the top-left light
+  col=mix(col,vec3(1.),exp(-edgeD(p)/.9)*pow(max(dot(n,Lo),0.),3.)*.6);
+  o=vec4(grain(col,fc),1.);
+}`;
+    const p = gl.createProgram();
+    [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach((x) => {
+      const sh = gl.createShader(x[0]); gl.shaderSource(sh, x[1]); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(sh));
+      gl.attachShader(p, sh);
+    });
+    gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p);
+    const u = {}, nU = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < nU; i++) { const nm = gl.getActiveUniform(p, i).name.replace('[0]', ''); u[nm] = gl.getUniformLocation(p, nm); }
+    this.gwP = p; this.gwU = u;
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    // build once Inter 500 is really in (the page loads it from Google Fonts; a check can pass before the face exists)
+    const font = document.fonts ? document.fonts.load('500 100px Inter') : Promise.resolve();
+    font.then(() => this.gwBuild(), () => this.gwBuild());
+    this.gwT0 = performance.now();
+    const loop = (now) => { if (this.gwTex && this.gwB) this.gwDraw((now - this.gwT0) / 1000); this.gwRaf = requestAnimationFrame(loop); };
+    this.gwRaf = requestAnimationFrame(loop);
+  }
+  gwDraw(time) {
+    const gl = this.gwGl, cv = this.gwCv, B = this.gwB, m = this.gwM, page = cv.parentNode.getBoundingClientRect();
+    // the svg is a 1440 × 900 viewBox with slice: one scale, centred; blob space → viewBox is h_place (translate PX PY, scale SC, translate −bx −by)
+    const s = Math.max(page.width / 1440, page.height / 900), ox = (page.width - 1440 * s) / 2, oy = (page.height - 900 * s) / 2;
+    const toPage = (x, y) => [ox + s * (B.PX + B.SC * (x - B.bx)), oy + s * (B.PY + B.SC * (y - B.by))], k = s * B.SC;
+    // the spot is static (Ben, Nov 29): taken once as the page opens, on the site's edge spacing, the body's upper-right edge where it fades into the halo (picked Nov 29 over the other three corners),
+    // at 0.78 of its real outline (lobes included) at θ = −0.9. it stays there in page terms as the blob moves; only the spin and rock move it
+    if (!m.at) { const body = B.L[2], at = -0.9, f = this.hout(B.lobes[2], at), lx = Math.cos(at) * body[2] * 0.78 * f, ly = Math.sin(at) * body[3] * 0.78 * f; m.at = [body[0] + Math.cos(body[4]) * lx - Math.sin(body[4]) * ly, body[1] + Math.sin(body[4]) * lx + Math.cos(body[4]) * ly]; }
+    [m.x, m.y] = toPage(m.at[0], m.at[1]);
+    // size: the words and slashes would measure about 345px laid end to end at 1440 (Ben, Nov 29: half again bigger than 230), scaling with the page;
+    // the canvas is a square 1.12 × that, room for the stack to turn
+    const size = 345 * s, S = Math.round(size * 1.12), dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    m.S = S;
+    if (cv.width !== S * dpr) { cv.width = cv.height = S * dpr; cv.style.width = cv.style.height = S + 'px'; }
+    const left = m.x - S / 2, top = m.y - S / 2;
+    cv.style.transform = 'translate(' + left.toFixed(1) + 'px,' + top.toFixed(1) + 'px)';
+    // when the cursor stops, the spin settles right side up and readable, in a new word order, a little differently every time: 1–1.9s, one of four eases
+    // (a glide, a long drift in, a gentle overshoot, a soft sine); only a little way into a turn it sometimes unwinds back instead
+    const T = 700, EASE = [(q) => 1 - Math.pow(1 - q, 3), (q) => 1 - Math.pow(1 - q, 5), (q) => 1 + 2.2 * Math.pow(q - 1, 3) + 1.2 * Math.pow(q - 1, 2), (q) => 0.5 - 0.5 * Math.cos(Math.PI * q)];
+    if (!m.settle && m.travel % T > 0.5 && time - m.moved > 0.25) {
+      const R = Math.random, f = (m.travel % T) / T, back = f < 0.35 && R() < 0.5;
+      m.settle = { from: m.travel, to: (back ? Math.floor(m.travel / T) : Math.ceil(m.travel / T)) * T, t0: time, dur: 1 + 0.9 * R(), ease: EASE[Math.floor(R() * 4)] };
+      this.gwSwap(time);
+    }
+    // it also moves on its own (Ben, Nov 29): once the cursor has rested 4s, every 5–9s it turns once more round its next axis and lands readable with the words swapped
+    if (!m.settle && !this.gwReduce && time - m.moved > 4 && time > (m.nextAuto || (m.nextAuto = time + 3))) {
+      m.settle = { from: m.travel, to: (Math.floor(m.travel / T) + 1) * T, t0: time, dur: 1.6 + 0.8 * Math.random(), ease: EASE[Math.floor(Math.random() * 4)] };
+      m.nextAuto = time + 5 + 4 * Math.random();
+      this.gwSwap(time);
+    }
+    if (m.settle) { const q = Math.min(1, (time - m.settle.t0) / m.settle.dur); m.travel = m.settle.from + (m.settle.to - m.settle.from) * m.settle.ease(q); if (q >= 1) { m.travel = m.settle.to; m.settle = null; } }
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(this.gwP);
+    const u = this.gwU;
+    gl.uniform1f(u.uDpr, dpr); gl.uniform2f(u.uOrigin, left, top); gl.uniform1f(u.uHpx, cv.height);
+    gl.uniform3fv(u.uCol, B.col.flatMap((c) => this.gwRgb(c)));
+    gl.uniform3fv(u.uLC, B.L.flatMap((l) => toPage(l[0], l[1]).concat(l[4])));
+    gl.uniform3fv(u.uLR, B.L.flatMap((l) => [l[2] * k, l[3] * k, l[5]]));
+    gl.uniform2fv(u.uLH, B.lobes.flat(2));
+    // at rest a gentle 3/4 view with a slow rock; cursor travel over the page spins it one turn per 700px, each turn a different way
+    const turns = m.travel / T, rock = this.gwReduce ? 0 : 0.06 * Math.sin(time * 0.9);
+    const R = this.gwMul(this.gwMul(this.gwRx(10 * Math.PI / 180), this.gwRy(-18 * Math.PI / 180 + rock)), this.gwRot(this.gwAxes[Math.floor(turns) % 6], (turns % 1) * Math.PI * 2));
+    gl.uniform3f(u.uRect, m.x, m.y, size / 240);
+    gl.uniformMatrix3fv(u.uR, true, R);
+    const pc = this.gwPieces(time);
+    gl.uniform3fv(u.uP, pc.P); gl.uniformMatrix3fv(u.uM, false, pc.M);
+    this.gwTex.forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u['t' + i], i); });
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   renderVals() {
     const o = this.renderVals0();
-    // the homepage blob, exactly: same starting shape and colours, same morph and colour wander driven by cursor travel, same cursor pull
+    // the homepage blob: same starting shape, same morph and colour wander, here driven by time (see componentDidMount) with no cursor pull.
+    // its own palette here (Nov 29, Ben; no orange): a hot body (violet-magenta, fuchsia, raspberry, crimson) with an electric accent set across from it (green, aqua, sky, cobalt) and a pink-to-rose halo
     const travel = this.state.htravel || 0, tc = travel / 700, ts = travel / 420;
-    const H = 186 + 170 * this.hn(1, tc);
-    const accH = H - 12 + 140 * this.hn(2, tc * 1.1);
-    const haloH = H + 72 + 150 * this.hn(3, tc * 0.9);
-    const core = this.hhsl(H + 3 + 20 * this.hn(4, tc), 63 + 15 * this.hn(5, tc), 12 + 5 * this.hn(6, tc));
-    const mid = this.hhsl(H - 2 + 25 * this.hn(7, tc), 49 + 22 * this.hn(8, tc), 34 + 10 * this.hn(9, tc));
-    const accent = this.hhsl(accH, 38 + 25 * this.hn(10, tc), 64 + 10 * this.hn(11, tc));
-    const halo = this.hhsl(haloH, 66 + 20 * this.hn(12, tc), 85 + 5 * this.hn(13, tc));
+    const H = 326 + 24 * this.hn(1, tc);
+    const accH = H + 168 + 55 * this.hn(2, tc * 1.1);
+    const haloH = 338 + 22 * this.hn(3, tc * 0.9);
+    const core = this.hhsl(H + 3 + 20 * this.hn(4, tc), 72 + 14 * this.hn(5, tc), 16 + 5 * this.hn(6, tc));
+    const mid = this.hhsl(H - 2 + 25 * this.hn(7, tc), 70 + 18 * this.hn(8, tc), 44 + 8 * this.hn(9, tc));
+    const accent = this.hhsl(accH, 82 + 12 * this.hn(10, tc), 56 + 8 * this.hn(11, tc));
+    const halo = this.hhsl(haloH, 82 + 14 * this.hn(12, tc), 85 + 5 * this.hn(13, tc));
     const ground = this.hhsl(haloH, 10 + 6 * this.hn(14, tc), 94.5);
     const r = this.hrng(7 * 9973 + 11);
     const cx = 780 + (r() - 0.5) * 120 + 60 * this.hn(20, ts * 0.5), cy = 440 + (r() - 0.5) * 80 + 40 * this.hn(21, ts * 0.5);
@@ -325,18 +550,23 @@ class Component extends DCLogic {
     const rx = (230 + r() * 70) * (1 + 0.2 * this.hn(23, ts * 0.7)), ry = (200 + r() * 70) * 1.07 * (1 + 0.2 * this.hn(24, ts * 0.7));
     const ax = cx + (r() - 0.5) * 260 + 230 * this.hn(25, ts * 0.6), ay = cy + (r() - 0.5) * 200 + 50 + 170 * this.hn(26, ts * 0.6);
     r();
-    const mx = this.state.hmx || 0, my = this.state.hmy || 0;
-    const near = Math.max(0, 1 - Math.hypot(mx, my));
-    const haloPath = this.hblob(r, 1, cx, cy, rx * 1.35, ry * 1.35, rot, 0.28, 9, ts);
-    const accentPath = this.hblob(r, 2, ax, ay, rx * (0.55 + 0.2 * this.hn(27, ts)), ry * (0.45 + 0.2 * this.hn(28, ts)), rot + 0.8, 0.35, 7, ts * 1.3);
-    const midPath = this.hblob(r, 3, cx, cy, rx, ry, rot, 0.32, 9, ts);
+    const hL = this.hharm(r, 1, 0.28, ts), haloPath = this.hblob(hL, cx, cy, rx * 1.35, ry * 1.35, rot, 9);
+    const arx = rx * (0.55 + 0.2 * this.hn(27, ts)), ary = ry * (0.45 + 0.2 * this.hn(28, ts));
+    const aL = this.hharm(r, 2, 0.35, ts * 1.3), accentPath = this.hblob(aL, ax, ay, arx, ary, rot + 0.8, 7);
+    const mL = this.hharm(r, 3, 0.32, ts), midPath = this.hblob(mL, cx, cy, rx, ry, rot, 9);
     const ox = (r() - 0.5) * 60, oy = (r() - 0.5) * 50;
-    const corePath = this.hblob(r, 4, cx + ox + 70 * this.hn(29, ts * 0.8), cy + oy + 50 * this.hn(30, ts * 0.8), rx * (0.55 + 0.12 * this.hn(31, ts)), ry * (0.5 + 0.12 * this.hn(32, ts)), rot - 0.4, 0.38, 8, ts * 1.15);
+    const kx = cx + ox + 70 * this.hn(29, ts * 0.8), ky = cy + oy + 50 * this.hn(30, ts * 0.8), krx = rx * (0.55 + 0.12 * this.hn(31, ts)), kry = ry * (0.5 + 0.12 * this.hn(32, ts));
+    const kL = this.hharm(r, 4, 0.38, ts * 1.15), corePath = this.hblob(kL, kx, ky, krx, kry, rot - 0.4, 8);
     const r2 = this.hrng(7 * 9973 + 11);
     const bx = 780 + (r2() - 0.5) * 120, by = 440 + (r2() - 0.5) * 80;
     // set left of the ask ahead copy (the homepage centres it); everything else is the homepage blob
     // alt 2: the homepage blob scaled down and set beneath the icon cluster (the cluster's own blob sat at 390, 380)
     const offX = -400, offY = -10, SC = 0.5, PX = 390, PY = 380;
+    // the glass reads this moment's blob from here: colours, and each layer's ellipse (centre, radii, turn) and lobes in blob space
+    this.gwB = {
+      col: ['#F1F1EE', halo, accent, mid, core], bx: bx, by: by, PX: PX, PY: PY, SC: SC, lobes: [hL, aL, mL, kL],
+      L: [[cx, cy, rx * 1.35, ry * 1.35, rot, 0.25], [ax, ay, arx, ary, rot + 0.8, 0.2], [cx, cy, rx, ry, rot, 0.35], [kx, ky, krx, kry, rot - 0.4, 0.45]]
+    };
     return Object.assign(o, {
       h_seed: 7, h_offX: offX, h_offY: offY, h_ground: ground,
       h_place: 'translate(' + PX + ' ' + PY + ') scale(' + SC + ') translate(' + (-bx).toFixed(1) + ' ' + (-by).toFixed(1) + ')',
@@ -344,11 +574,9 @@ class Component extends DCLogic {
       // text colours from the blob: purple = the halo's hue deepened to read on the page; deep = the core's hue nudged toward the halo (deep blue at the start)
       h_purple: this.hhsl(haloH, 48 + 10 * this.hn(12, tc), 46), h_deep: this.hhsl(H + 40 + 20 * this.hn(4, tc), 62 + 12 * this.hn(5, tc), 28),
       h_haloPath: haloPath, h_accentPath: accentPath, h_midPath: midPath, h_corePath: corePath,
-      h_bodyT: 'translate(' + (mx * 46).toFixed(1) + 'px,' + (my * 34).toFixed(1) + 'px) scale(' + (1 + 0.06 * near).toFixed(3) + ')',
-      h_coreT: 'translate(' + (mx * 30).toFixed(1) + 'px,' + (my * 24).toFixed(1) + 'px) scale(' + (1 + 0.1 * near).toFixed(3) + ')',
-      h_haloT: 'translate(' + (-mx * 28).toFixed(1) + 'px,' + (-my * 20).toFixed(1) + 'px) scale(' + (1 + 0.04 * (1 - near)).toFixed(3) + ')',
-      h_onMove: (e) => { if (o.onMove) o.onMove(e); this.hmove(e, PX, PY); },
-      h_onLeave: () => { if (o.onLeave) o.onLeave(); this.hlast = null; this.setState({ hmx: 0, hmy: 0 }); }
+      h_onMove: (e) => { if (o.onMove) o.onMove(e); this.gwMove(e); },
+      gw_setCanvas: (el) => { if (el && !this.gwCv) { this.gwCv = el; this.gwSetup(el); } },
+      h_onLeave: () => { if (o.onLeave) o.onLeave(); this.gwLast = null; }
     });
   }
   renderVals0() {

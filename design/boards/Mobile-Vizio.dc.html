@@ -140,12 +140,12 @@ main img,main video,main a,main button,main section>div{max-width:100%}
 
 <!-- three print ads, full column width, one after another (2000 × 1418); each with its lightbox sign 16px under it (not expandable) -->
 <section class="cardIn" aria-label="Print ads" style="animation-delay: 150ms; display: flex; flex-direction: column; gap: 64px">
-<div style="display: flex; gap: 16px; flex-direction: column"><button class="xp" type="button" onClick="{{so0}}" aria-label="Expand: Vizio print ad: a suburban house lit up as Sally’s Cinema" data-expand="true" style="width: 100%"><img src="/_blob/2b5fc7c55ffb65c0db154b2b738d7322" alt="Vizio print ad: a suburban house lit up as Sally’s Cinema" style="display: block; width: 100%; aspect-ratio: 2000 / 1417; object-fit: cover"></button>
+<div style="display: flex; gap: 16px; flex-direction: column"><button class="xp" type="button" onClick="{{so0}}" aria-label="Expand: Vizio print ad: a suburban house lit up as Sally’s Cinema" data-expand="true" style="width: 100%"><img src="/_blob/da35f612bffe2bc925300c7f2c780e94" alt="Vizio print ad: a suburban house lit up as Sally’s Cinema" style="display: block; width: 100%; aspect-ratio: 2000 / 1417; object-fit: cover"></button>
 <img class="asset" src="/_blob/d5f4910e6aff796791daa458bd879f15" alt="Lightbox sign: Now screening: Antiques Roadshow on your great grandmother’s console table" data-expand="false" style="display: block; width: 100%; aspect-ratio: 1600 / 480"></div>
-<div style="display: flex; gap: 16px; flex-direction: column"><button class="xp" type="button" onClick="{{so1}}" aria-label="Expand: Vizio print ad: a suburban house lit up as Johnny’s Theater" data-expand="true" style="width: 100%"><img src="/_blob/58b811eb3c6e95fe57c4f5ed7d5db7a1" alt="Vizio print ad: a suburban house lit up as Johnny’s Theater" style="display: block; width: 100%; aspect-ratio: 2000 / 1417; object-fit: cover"></button>
+<div style="display: flex; gap: 16px; flex-direction: column"><button class="xp" type="button" onClick="{{so1}}" aria-label="Expand: Vizio print ad: a suburban house lit up as Johnny’s Theater" data-expand="true" style="width: 100%"><img src="/_blob/24736668f0005535fb192f03eb5a6727" alt="Vizio print ad: a suburban house lit up as Johnny’s Theater" style="display: block; width: 100%; aspect-ratio: 2000 / 1417; object-fit: cover"></button>
 <img class="asset" src="/_blob/a2e99fdca978dd6378380c810f9680d6" alt="Lightbox sign: Now playing: heated culinary rivalries infused with the flavors of home" data-expand="false" style="display: block; width: 100%; aspect-ratio: 1600 / 480"></div>
-<div style="display: flex; gap: 16px; flex-direction: column"><button class="xp" type="button" onClick="{{so2}}" aria-label="Expand: Vizio print ad: a suburban house lit up as The Nelsons’ Megaplex" data-expand="true" style="width: 100%"><img src="/_blob/0d844676075fe0ab766524e5cc17bab8" alt="Vizio print ad: a suburban house lit up as The Nelsons’ Megaplex" style="display: block; width: 100%; aspect-ratio: 2000 / 1418; object-fit: cover"></button>
-<img class="asset" src="/_blob/dbdabfb74d361d37352a9aa03194bc9a" alt="Lightbox sign: Now showing: spy films for your nosey neighbors and their agents-in-training" data-expand="false" style="display: block; width: 100%; aspect-ratio: 1600 / 480"></div>
+<div style="display: flex; gap: 16px; flex-direction: column"><button class="xp" type="button" onClick="{{so2}}" aria-label="Expand: Vizio print ad: a suburban house lit up as The Nelsons’ Megaplex" data-expand="true" style="width: 100%"><img src="/_blob/d284b1508341a2c088a788f009ac0385" alt="Vizio print ad: a suburban house lit up as The Nelsons’ Megaplex" style="display: block; width: 100%; aspect-ratio: 2000 / 1418; object-fit: cover"></button>
+<img class="asset" src="/_blob/53c6a0ed2dfdcfedbe98708e863e7eb5" alt="Lightbox sign: Now showing: spy films with your nosey neighbors and their agents-in-training" data-expand="false" style="display: block; width: 100%; aspect-ratio: 1600 / 480"></div>
 </section>
 
 <!-- a quick note, then the three versions that ran: lined up side by side, 16px gaps -->
@@ -348,7 +348,7 @@ class Component extends DCLogic {
   // blob palettes (halo, accent, body, core) now match this campaign's menu thumbnail: the same swatches as the vizio menu item,
   // run through the same thumbPal roles as the menu, shuffled four ways so the colour still drifts as you scroll
   pal(i) {
-    const SW = ['#F1E6D3', '#EE3A52', '#E060B8', '#5AA6EE', '#120A0A'];
+    const SW = ['#F2DDB8', '#D9A866', '#D45EAA', '#61B5EE', '#0A0B0A'];
     return this.thumbPal(SW, 101 + (((i % 4) + 4) % 4) * 977);
   }
   // the single blob: pinned to the screen behind the page, it follows you down the page on its own random path,
@@ -394,9 +394,9 @@ class Component extends DCLogic {
       // expanded prints: the three main prints in page order
       ...(() => {
         const M = [
-          ['/_blob/2b5fc7c55ffb65c0db154b2b738d7322', 'Vizio print ad: a suburban house lit up as Sally’s Cinema'],
-          ['/_blob/58b811eb3c6e95fe57c4f5ed7d5db7a1', 'Vizio print ad: a suburban house lit up as Johnny’s Theater'],
-          ['/_blob/0d844676075fe0ab766524e5cc17bab8', 'Vizio print ad: a suburban house lit up as The Nelsons’ Megaplex']
+          ['/_blob/da35f612bffe2bc925300c7f2c780e94', 'Vizio print ad: a suburban house lit up as Sally’s Cinema'],
+          ['/_blob/24736668f0005535fb192f03eb5a6727', 'Vizio print ad: a suburban house lit up as Johnny’s Theater'],
+          ['/_blob/d284b1508341a2c088a788f009ac0385', 'Vizio print ad: a suburban house lit up as The Nelsons’ Megaplex']
         ];
         const Rn = [
           ['/_blob/2707017fe229d4e1b71afaa5d6e9e44b', 'Vizio print ad as it ran: Sally’s Cinema, now playing holiday classics'],

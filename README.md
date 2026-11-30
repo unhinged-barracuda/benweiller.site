@@ -58,6 +58,8 @@ intention gets changed or removed too, the same as any other code.
 - One source for each thing: a value is written once, in the one place that owns it (the site shell for the page
   background, a class for what its elements share, the element itself for what's only its own).
 - No dead code: when something stops being used, remove it and everything that only it used.
+- Light on the graphics chip: draw each thing once, only as big as it shows and only while it moves. Measure before choosing
+  (time a draw by reading back one pixel after it); the measured decisions live in the Project's build notes.
 - If the cleanest version means rewriting a block, rewrite it, then prove nothing on screen changed (below).
 
 **How the build helps us check ourselves** (`tools/audit-boards.mjs`, every board the site uses). It looks for four
@@ -84,7 +86,7 @@ stepped, and the first keyboard focus stops. It needs Playwright (`PLAYWRIGHT=â€
 | URL | desktop board | mobile board |
 |---|---|---|
 | / | Bloburblur | Mobile-Home |
-| /work/ | Menu-Blob-Bold | Mobile-Menu-List |
+| /work/ | Menu-Blob-Soft-2 | Mobile-Menu-List |
 | /kia-k5-gt/ â€¦ /vicks-vaporub/ | Project-* | Mobile-* |
 | /who-me/ | About-A | Mobile-About |
 | /contact/ | Contact-A | Mobile-Contact |

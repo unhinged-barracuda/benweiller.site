@@ -10,7 +10,7 @@ export const SITE = {
 
 export const ROUTES = [
   { path: '/', desktop: 'Bloburblur', mobile: 'Mobile-Home', tabletMobile: true, title: '' },
-  { path: '/work/', desktop: 'Menu-Blob-Bold', mobile: 'Mobile-Menu-List', tabletMobile: true, preload: true, title: 'selected works' },
+  { path: '/work/', desktop: 'Menu-Blob-Soft-2', mobile: 'Mobile-Menu-List', tabletMobile: true, preload: true, title: 'selected works' },
   { path: '/kia-k5-gt/', desktop: 'Project-Kia-v2', mobile: 'Mobile-Kia-v2', title: 'KIA K5 GT' },
   { path: '/kia-x-line/', desktop: 'Project-Kia-XLine', mobile: 'Mobile-Kia-XLine', title: 'KIA X-LINE' },
   { path: '/kia-ev9-ev6/', desktop: 'Project-Kia-EV', mobile: 'Mobile-Kia-EV', title: 'KIA EV9 & EV6' },
@@ -30,7 +30,7 @@ export const ROUTES = [
 
 // Boards that aren't pages of their own (alts, older versions) but may still be linked from a board.
 export const ALIASES = {
-  'Menu-Blob-Bold-Alt': '/work/', 'Menu-Grid': '/work/', 'Mobile-Menu-Scroll': '/work/', 'Mobile-Menu-Small': '/work/', 'Mobile-Menu': '/work/',
-  'Contact-C': '/contact/', 'Contact-A-Blob': '/contact/', 'Contact-A-Blob2': '/contact/', 'Contact': '/contact/',
+  'Menu-Blob-Bold': '/work/', 'Menu-Blob-Bold-Alt': '/work/', 'Menu-Blob-Soft': '/work/', 'Menu-Grid': '/work/', 'Mobile-Menu-Scroll': '/work/', 'Mobile-Menu-Small': '/work/', 'Mobile-Menu': '/work/',
+  'Contact-C': '/contact/', 'Contact-A-BW': '/contact/', 'Contact-A-Blob': '/contact/', 'Contact-A-Blob2': '/contact/', 'Contact': '/contact/',
   'Main': '/', 'Bloburblur-v1': '/', 'About': '/who-me/',
 };

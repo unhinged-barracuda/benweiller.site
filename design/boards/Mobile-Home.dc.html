@@ -321,6 +321,7 @@ class Component extends DCLogic {
     const rot = (r() - 0.5) * 1.4 + 0.7 * this.n(22, ts * 0.6);
     const rx = (230 + r() * 70) * (1 + 0.2 * this.n(23, ts * 0.7)), ry = (200 + r() * 70) * 1.07 * (1 + 0.2 * this.n(24, ts * 0.7));
     const ax = cx + (r() - 0.5) * 260 + 230 * this.n(25, ts * 0.6), ay = cy + (r() - 0.5) * 200 + 50 + 170 * this.n(26, ts * 0.6);
+    r();   // the homepage spends this draw on which side its blurb sits; drawing it here too keeps this blob the same shape as the homepage's
     const mx = this.state.mx, my = this.state.my;
     const near = Math.max(0, 1 - Math.hypot(mx, my));
     const bodyT = 'translate(' + (mx * 46).toFixed(1) + 'px,' + (my * 34).toFixed(1) + 'px) scale(' + (1 + 0.06 * near).toFixed(3) + ')';
