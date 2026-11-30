@@ -336,8 +336,8 @@ class Component extends DCLogic {
     // a black-and-white campaign (speak your vote) stays pure greyscale: white halo, light and mid grey, near-black core
     // a parchment campaign (vicks) stays soft tan and beige: hue kept, saturation held low (0.18 to 0.42) instead of lifted, so no colour pops
     if (mono === 'tan') { const r = this.rng(seed + 77), o = sw.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; } const t = (hx, L, S) => { const c = this.hsl(hx); return this.hex(c[0], Math.min(S, Math.max(c[1], 0.18)), L); }; return [t(o[0], 0.86, 0.32), t(o[1 % o.length], 0.72, 0.42), t(o[2 % o.length], 0.5, 0.34), t(o[3 % o.length], 0.24, 0.24)]; }
-    // a street campaign (heelys) keeps its greys and blacks true neutral instead of tinting them; its tan only ever sits light (halo or accent) so it never turns brown, its teal takes the halo or body, and the core is always near-black
-    if (mono === 'ink') { const r = this.rng(seed + 77), hs = (h) => this.hsl(h), c = sw.filter((h) => hs(h)[1] >= 0.15), n = sw.filter((h) => hs(h)[1] < 0.15); const warm = c.filter((h) => hs(h)[0] >= 15 && hs(h)[0] <= 70), cool = c.filter((h) => !(hs(h)[0] >= 15 && hs(h)[0] <= 70)); const lightN = n.slice().sort((a, b) => hs(b)[2] - hs(a)[2])[0] || '#D6D4D0'; const tone = (hx, L, Smin, Smax) => { const h = hs(hx); return this.hex(h[0], Math.min(Smax, Math.max(h[1], Smin)), L); }; const tan = (L) => warm.length ? tone(warm[0], L, 0.22, 0.38) : this.hex(0, 0, L), teal = (L) => cool.length ? tone(cool[0], L, 0.4, 0.62) : this.hex(0, 0, L); return r() > 0.5 ? [tan(0.8), this.hex(0, 0, Math.min(0.86, hs(lightN)[2])), teal(0.42), this.hex(0, 0, 0.08)] : [teal(0.72), tan(0.78), this.hex(0, 0, 0.2), this.hex(0, 0, 0.07)]; }
+    // a street campaign (heelys) is black, red and grey (Nov 30, Ben): greys and blacks stay true neutral, the wheel red is the only colour (the accent or the body), never set pale so it never turns pink, and the core is always near-black
+    if (mono === 'ink') { const r = this.rng(seed + 77), hs = (h) => this.hsl(h), red = hs(sw.find((h) => hs(h)[1] >= 0.15) || '#A8262A'), R = (L) => this.hex(red[0], Math.min(0.82, Math.max(red[1], 0.7)), L), g = (L) => this.hex(0, 0, L); return r() > 0.5 ? [g(0.84), R(0.42), g(0.34), g(0.07)] : [g(0.78), g(0.56), R(0.34), g(0.06)]; }
     if (mono) { const r = this.rng(seed + 77), g = (L) => this.hex(0, 0, L), o = [0.95, 0.66, 0.4, 0.08]; for (let i = 3; i > 1; i--) { const j = 1 + Math.floor(r() * i); const t = o[i]; o[i] = o[j]; o[j] = t; } return o.map(g); }
     const r = this.rng(seed + 77), o = sw.slice();
     for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = o[i]; o[i] = o[j]; o[j] = t; }
@@ -348,7 +348,7 @@ class Component extends DCLogic {
   // blob palettes (halo, accent, body, core) now match this campaign's menu thumbnail: the same swatches as the heelys menu item,
   // run through the same thumbPal roles as the menu, shuffled four ways so the colour still drifts as you scroll
   pal(i) {
-    const SW = ['#1C5465', '#D9C8A1', '#1E1E1C', '#D6D4D0', '#2B2F2E'];
+    const SW = ['#A8262A', '#1E1E1C', '#484844', '#D6D4D0', '#2B2F2E'];
     return this.thumbPal(SW, 101 + (((i % 4) + 4) % 4) * 977, 'ink');
   }
   // the single blob: pinned to the screen behind the page, it follows you down the page on its own random path,
