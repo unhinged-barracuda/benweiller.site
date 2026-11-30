@@ -93,7 +93,7 @@ a:focus-visible::before,button:focus-visible::before{content:"";position:absolut
 <rect width="1440" height="900" filter="url(#pGrain)"></rect>
 </svg>
 
-<!-- orbit wordmark (Nov 30, Ben; from the 3d thread's handoff contact-orbit-wordmark.md and its WM-Lockups-Motion board, 7 · orbit with the slashes): copy / writer / creative spaced 120° apart round the blob's edge, where the body fades into the halo, each turned to follow it. cursor travel anywhere on the page turns the ring; when the cursor stops it glides on until a new word reaches the top, in focus. the blob is unchanged. decorative: no focus, one label -->
+<!-- orbit wordmark (Nov 30, Ben; from the 3d thread's handoff contact-orbit-wordmark.md and its WM-Lockups-Motion board, 7 · orbit with the slashes): copy / writer / creative spaced 120° apart round the blob's edge, where the body fades into the halo, each turned to follow it. cursor travel over or around the blob slowly turns the ring; when the cursor stops it glides on until a new word reaches the top, in focus. the blob is unchanged. decorative: no focus, one label -->
 <div class="orbit" ref="{{or_set}}" role="img" aria-label="copy / writer / creative"><span aria-hidden="true">copy /</span><span aria-hidden="true">writer /</span><span aria-hidden="true">creative /</span></div>
 <div data-pscroll="1" style="position: absolute; inset: 0; z-index: auto; overflow-y: auto; display: grid; grid-template-rows: auto auto 1fr">
 <!-- scroll paging (desktop, Nov 24, Ben): contact is the end of the chain going down; scrolling / swiping up (or ↑ / page up) goes back to about. hidden hand-off link: -->
@@ -256,12 +256,16 @@ class Component extends DCLogic {
     return 'hsl(' + h.toFixed(1) + ',' + s.toFixed(1) + '%,' + l.toFixed(1) + '%)';
   }
   // ── orbit wordmark (Nov 30, Ben): one loop moves the ring and its focus; the blob's body comes from renderVals (this.orB) ──
-  // cursor travel anywhere on the page turns it 0.3° a pixel, clockwise; reduced motion: it doesn't turn
+  // cursor travel over or around the blob (within 1.6 × the ring's radius of its centre) turns it 0.1° a pixel, clockwise (Nov 30, Ben: slower, and only near the blob);
+  // elsewhere on the page the cursor leaves it alone. reduced motion: it doesn't turn
   orMove(e) {
-    const m = this.orM;
+    const m = this.orM, el = this.orEl;
+    if (!m.at || !el) return;
+    const page = el.parentNode.getBoundingClientRect();
+    if (Math.hypot(e.clientX - page.left - m.at[0], e.clientY - page.top - m.at[1]) > m.at[2] * 1.6) { m.last = null; return; }
     if (m.last) {
       const d = Math.hypot(e.clientX - m.last[0], e.clientY - m.last[1]);
-      if (d) { if (!this.orReduce) m.rot += d * 0.3; m.settle = null; m.moved = this.orNow(); }
+      if (d) { if (!this.orReduce) m.rot += d * 0.1; m.settle = null; m.moved = this.orNow(); }
     }
     m.last = [e.clientX, e.clientY];
   }
@@ -269,10 +273,10 @@ class Component extends DCLogic {
   orFrame() {
     const el = this.orEl, B = this.orB, m = this.orM, t = this.orNow();
     if (!el || !B) return;
-    // when the cursor has stopped for 0.25s, glide on clockwise (0.9s, ease-out) until the next word, never the one last settled, reaches the top
+    // when the cursor has stopped for 0.25s, glide on clockwise (1.8s, ease-out) until the next word, never the one last settled, reaches the top
     if (!m.settle && m.moved > 0 && t - m.moved > 0.25) {
       const next = [0, 1, 2].filter((i) => i !== m.word).map((i) => ({ i: i, d: ((-(i * 120 + m.rot) % 360) + 360) % 360 })).sort((a, b) => a.d - b.d)[0];
-      m.settle = { from: m.rot, to: m.rot + next.d, t0: t, dur: this.orReduce ? 0.001 : 0.9 }; m.word = next.i; m.moved = -9;
+      m.settle = { from: m.rot, to: m.rot + next.d, t0: t, dur: this.orReduce ? 0.001 : 1.8 }; m.word = next.i; m.moved = -9;
     }
     if (m.settle) { const q = Math.min(1, (t - m.settle.t0) / m.settle.dur); m.rot = m.settle.from + (m.settle.to - m.settle.from) * (1 - Math.pow(1 - q, 3)); if (q >= 1) m.settle = null; }
     // the svg is a 1440 × 900 viewBox with slice: one scale, centred; blob space → viewBox is h_place (translate PX PY, scale SC, translate −bx −by)
@@ -283,7 +287,7 @@ class Component extends DCLogic {
     m.at = m.at ? m.at.map((v, i) => v + (goal[i] - v) * 0.04) : goal;
     const [x, y, R] = m.at;
     el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-    el.style.fontSize = (24 * s).toFixed(1) + 'px';
+    el.style.fontSize = (18 * s).toFixed(1) + 'px';
     let best = 1e9, focus = 0;
     [...el.children].forEach((sp, i) => {
       // each word on the ring, clockwise from the top, turned to face out
