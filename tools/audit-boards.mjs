@@ -32,24 +32,30 @@ const props = (decls) => decls.split(/;(?![^(]*\))/).map((d) => d.split(':')[0].
 const count = (a) => a.reduce((o, k) => ((o[k] = (o[k] || 0) + 1), o), {});
 const twice = (o) => Object.keys(o).filter((k) => o[k] > 1);
 
-// the top-level keys of the object literal that starts at index `open` (the { itself)
-function objectKeys(script, open) {
-  const keys = [];
-  let depth = 0, start = true;
+// the top-level entries [key, value text] of the object literal that starts at index `open` (the { itself)
+function objectEntries(script, open) {
+  const out = [];
+  let depth = 0, start = true, key = null, from = 0;
+  const close = (i) => { if (key) out.push([key, script.slice(from, i).trim()]); key = null; };
   for (let i = open; i < script.length; i++) {
     const ch = script[i];
     if (ch === '/' && script[i + 1] === '/') { i = script.indexOf('\n', i); continue; }
     if (ch === '/' && script[i + 1] === '*') { i = script.indexOf('*/', i) + 1; continue; }
     if (ch === "'" || ch === '"' || ch === '`') { for (i++; i < script.length && script[i] !== ch; i++) if (script[i] === '\\') i++; start = false; continue; }
     if ('{[('.includes(ch)) { depth++; if (depth === 1) start = true; continue; }
-    if ('}])'.includes(ch)) { depth--; if (depth === 0) break; continue; }
+    if ('}])'.includes(ch)) { depth--; if (depth === 0) { close(i); break; } continue; }
     if (depth !== 1) continue;
-    if (ch === ',') { start = true; continue; }
+    if (ch === ',') { close(i); start = true; continue; }
     if (start && /\s/.test(ch)) continue;
-    if (start) { const m = script.slice(i).match(/^([A-Za-z_$][\w$]*)\s*(:|,|\})/); if (m) keys.push(m[1]); start = false; }
+    if (start) {
+      const m = script.slice(i).match(/^([A-Za-z_$][\w$]*)\s*(:|,|\})/);
+      if (m) { key = m[1]; from = m[2] === ':' ? i + m[0].length : i; if (m[2] !== ':') { out.push([key, key]); key = null; } }
+      start = false;
+    }
   }
-  return keys;
+  return out;
 }
+const objectKeys = (script, open) => objectEntries(script, open).map((e) => e[0]);
 
 // state the script sets up but never reads (this.state.x / state.x)
 function unreadState(script) {
@@ -81,7 +87,7 @@ function closeOf(s, open) {
 // every value the script hands the markup: the keys of each object a renderVals method returns, directly
 // (return { … }), through Object.assign(…, { … }), or from a helper method whose result it passes on
 // (const o = this.renderVals0(); return Object.assign(o, { … })), so a value built anywhere on the way is checked
-function returnedKeys(script, name = 'renderVals', seen = new Set()) {
+function returnedEntries(script, name = 'renderVals', seen = new Set()) {
   if (seen.has(name)) return [];
   seen.add(name);
   const def = script.match(new RegExp('\\n  ' + name + '\\(\\) \\{'));
@@ -97,12 +103,12 @@ function returnedKeys(script, name = 'renderVals', seen = new Set()) {
     if ('}])'.includes(ch)) { depth--; continue; }
     if (depth !== 1 || !/^return\b/.test(body.slice(i, i + 7)) || /[\w$]/.test(body[i - 1])) continue;
     const expr = body.slice(i + 6).trimStart(), at = open + i + 6 + (body.length - i - 6 - expr.length);
-    if (expr[0] === '{') keys.push(...objectKeys(script, at));
+    if (expr[0] === '{') keys.push(...objectEntries(script, at));
     const asg = expr.match(/^Object\.assign\(\s*([A-Za-z_$][\w$]*)\s*,\s*\{/);
     if (asg) {
-      keys.push(...objectKeys(script, at + asg[0].length - 1));
+      keys.push(...objectEntries(script, at + asg[0].length - 1));
       const from = body.match(new RegExp('\\b(?:const|let|var)\\s+' + asg[1] + '\\s*=\\s*this\\.([A-Za-z_$][\\w$]*)\\(\\)'));
-      if (from) keys.push(...returnedKeys(script, from[1], seen));
+      if (from) keys.push(...returnedEntries(script, from[1], seen));
     }
   }
   return keys;
@@ -154,8 +160,18 @@ export function auditBoard(src) {
   [...new Set(kfs)].filter((k) => !new RegExp('animation(-name)?\\s*:[^;}]*\\b' + k + '\\b').test(noKf) && !new RegExp('\\b' + k + '\\b').test(rest))
     .forEach((k) => f.dead.push('@keyframes nothing runs: ' + k));
   unreadState(script).forEach((k) => f.dead.push('state nothing reads: ' + k));
-  returnedKeys(script).filter((k) => !new RegExp('\\{\\{\\s*' + k.replace(/\$/g, '\\$') + '\\b').test(markup))
+  const handed = returnedEntries(script);
+  handed.map((e) => e[0]).filter((k) => !new RegExp('\\{\\{\\s*' + k.replace(/\$/g, '\\$') + '\\b').test(markup))
     .forEach((k) => f.dead.push('value the markup never uses: ' + k));
+  // hidden features that still get built: a list the markup loops over that is always empty, or a block whose switch is
+  // always off (sc-for / sc-if on a value fixed at [] / false / null / '' / 0), so the markup and the code behind it never show
+  handed.filter(([k, v]) => /^(\[\s*\]|false|null|undefined|0|''|"")$/.test(v) && new RegExp('<sc-(for|if)\\s+(list|value)="\\{\\{\\s*' + k + '\\b').test(markup))
+    .forEach(([k, v]) => f.dead.push('hidden for good (' + k + ' is always ' + v + '): its markup and the code that builds it never show'));
+  // markup hidden with a fixed style or attribute (display: none, visibility: hidden, hidden) that nothing ever shows; the
+  // scroll-paging links (a[data-next]) are hidden on purpose, the engine reads them
+  [...markup.matchAll(/<([a-z][\w-]*)\b([^>]*)>/g)]
+    .filter(([, , at]) => !/\bdata-next=/.test(at) && (/\shidden(\s|=|$)/.test(at) || /style="[^"]*(display:\s*none|visibility:\s*hidden)[^"]*"/.test(at)) && !/style="[^"]*(display|visibility):\s*\{\{/.test(at))
+    .forEach(([el, tag]) => f.dead.push('markup hidden for good: <' + tag + '> ' + el.slice(0, 60)));
   // methods nothing calls (React's own lifecycle methods aside), wherever they sit, even on the end of another line
   const LIFE = new Set(['constructor', 'render', 'renderVals', 'componentDidMount', 'componentDidUpdate', 'componentWillUnmount']);
   [...new Set([...script.matchAll(/(?:\n|\}) +([A-Za-z_$][\w$]*)\([^()]*\) \{/g)].map((m) => m[1]))]

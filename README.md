@@ -58,6 +58,9 @@ intention gets changed or removed too, the same as any other code.
 - One source for each thing: a value is written once, in the one place that owns it (the site shell for the page
   background, a class for what its elements share, the element itself for what's only its own).
 - No dead code: when something stops being used, remove it and everything that only it used.
+- Remove, don't hide: when something comes off the page, delete it and everything only it used. Never keep it around
+  hidden (`display: none`, a list that's always empty, a switch that's always off, opacity 0, "hidden for now"): hidden
+  code still loads and runs. Git and the canvas history keep it; if it comes back, it comes back from there.
 - Light on the graphics chip: draw each thing once, only as big as it shows and only while it moves. Measure before choosing
   (time a draw by reading back one pixel after it); the measured decisions live in the Project's build notes.
 - If the cleanest version means rewriting a block, rewrite it, then prove nothing on screen changed (below).
@@ -69,7 +72,10 @@ families of ways code piles up:
 - **repeat**: the same thing written twice (a selector twice in one context, a property twice in one rule, `@keyframes`
   twice, an inline style setting a property its own class sets);
 - **dead**: code that does nothing (CSS for unused classes, `@keyframes` nothing runs, empty rules, values the script
-  hands the markup that it never uses, state nothing reads).
+  hands the markup that it never uses, state nothing reads, methods nothing calls, svg definitions nothing uses, empty
+  handlers), and hidden code: a list the markup loops over that is always empty, a block whose switch is always off, and
+  markup hidden with a fixed `display: none` / `visibility: hidden` / `hidden` (the scroll-paging links are the one
+  exception: the engine reads them).
 
 Every board is at zero, so `tools/audit-baseline.json` is all zeros: the build stops on any finding, and on a forced value
 or inline-style matching in the site's own code (`tools/build.mjs`, `src/*.js`). Fix the board (on the canvas), never
