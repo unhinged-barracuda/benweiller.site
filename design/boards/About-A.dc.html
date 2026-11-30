@@ -42,19 +42,18 @@ a,button{position:relative}
 :focus-visible{outline:none}
 a:focus-visible,button:not(.gb):focus-visible{z-index:0}
 a:focus-visible::before,button:not(.gb):focus-visible::before{content:"";position:absolute;left:-9px;right:-9px;top:-5px;bottom:-5px;z-index:-1;transform:skewX(-16.7deg);background:linear-gradient(180deg,rgba(255,255,255,0.72),rgba(255,255,255,0.36));backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);box-shadow:inset 0 1px 1px rgba(255,255,255,0.85),0 1px 10px rgba(30,30,28,0.12)}
-.gbw:has(.gb:focus-visible){border-radius:50%;box-shadow:0 14px 34px -8px rgba(30,30,28,0.38),0 2px 8px rgba(30,30,28,0.12)}
 .nb:focus-visible,.lnk:focus-visible{position:relative;z-index:0}
 .hdrBack{transition:opacity 200ms ease}
 .hdrBack:hover{opacity:0.6}
 .hdrBack line{stroke:#FFFFFF}
 /* header "///" + its words flip light / dark with what is behind them (difference blend), so they stay visible over the blob (Nov 20) */
 .hflip{mix-blend-mode:difference}
-/* glass button (dark glass, lean · etched · thin ring), from the ux/ui board */
+/* glass button (dark glass, lean · etched · thin slanted-rectangle outline, the /vii shape), from the ux/ui board */
 :root{--gb-bg:linear-gradient(180deg,rgba(255,255,255,0.42),rgba(255,255,255,0.16));--gb-bg-hover:linear-gradient(180deg,rgba(255,255,255,0.26),rgba(255,255,255,0.06));--gb-shadow:inset 0 1px 3px rgba(255,255,255,0.32),inset 0 -2px 6px rgba(255,255,255,0.12);--gic-bg:linear-gradient(180deg,rgba(255,255,255,0.5),rgba(255,255,255,0.2))}
 .gbw{position:relative;display:block;flex:none;cursor:pointer;perspective:160px}
 .gbs{position:absolute;left:-30%;top:-10%;width:160%;height:160%;pointer-events:none;overflow:visible;transition:transform 400ms cubic-bezier(.3,.7,.2,1),opacity 400ms ease}
 .gbb{position:absolute;inset:0;display:block;transition:transform 600ms cubic-bezier(.3,.7,.2,1)}
-.gb{position:absolute;inset:0;display:block;box-sizing:border-box;padding:0;border:0;border-radius:50%;cursor:pointer;overflow:hidden;background:var(--gb-bg);backdrop-filter:blur(24px) saturate(1.1);-webkit-backdrop-filter:blur(24px) saturate(1.1);box-shadow:var(--gb-shadow);-webkit-mask-size:100% 100%;mask-size:100% 100%;transition:filter 160ms ease,background 260ms ease}
+.gb{position:absolute;inset:0;display:block;box-sizing:border-box;padding:0;border:0;cursor:pointer;overflow:hidden;background:var(--gb-bg);backdrop-filter:blur(24px) saturate(1.1);-webkit-backdrop-filter:blur(24px) saturate(1.1);box-shadow:var(--gb-shadow);-webkit-mask-size:100% 100%;mask-size:100% 100%;transition:filter 160ms ease,background 260ms ease}
 .gb .fog{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.5}
 .gbb .ico{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .gic{position:absolute;inset:0;display:block;pointer-events:none;background:var(--gic-bg);backdrop-filter:blur(24px) saturate(1.1);-webkit-backdrop-filter:blur(24px) saturate(1.1);-webkit-mask-size:100% 100%;mask-size:100% 100%;transition:filter 160ms ease,background 260ms ease}
@@ -90,13 +89,7 @@ a:focus-visible::before,button:not(.gb):focus-visible::before{content:"";positio
 <filter id="cL" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="32" result="b"></feGaussianBlur><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"></feTurbulence><feDisplacementMap in="b" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
 <filter id="cM" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="20" result="b"></feGaussianBlur><feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="7" result="n"></feTurbulence><feDisplacementMap in="b" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
 <!-- a soft quiet zone behind the copy: the blob dims to ~25% there so it never fights the words -->
-<filter id="qBlur" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="34"></feGaussianBlur></filter>
 <mask id="quiet" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900"><rect width="1440" height="900" fill="#fff"></rect></mask>
-<!-- illustration: hand-cut edge, and the inversion masks (the blob's body decides where the bubbles flip) -->
-<filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n1"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n1" scale="5.5" xChannelSelector="R" yChannelSelector="G" result="w"></feDisplacementMap><feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="1" seed="9" result="n2"></feTurbulence><feDisplacementMap in="w" in2="n2" scale="2.2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
-<filter id="softEdge" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"></feGaussianBlur></filter>
-<mask id="inBlob" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900"><g style="transform: {{b.t}}; transition: transform 1500ms cubic-bezier(.2,.65,.2,1)"><path class="mph" d="{{b.mid}}" fill="#fff" filter="url(#softEdge)"></path></g></mask>
-<mask id="outBlob" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="900"><rect width="1440" height="900" fill="#fff"></rect><g style="transform: {{b.t}}; transition: transform 1500ms cubic-bezier(.2,.65,.2,1)"><path class="mph" d="{{b.mid}}" fill="#000" filter="url(#softEdge)"></path></g></mask>
 </defs>
 <!-- one grainy two-colour blob to the right of the copy; its pale edge meets the ends of the lines, the core sits away from the words -->
 <!-- each layer chases the cursor at its own speed and reach, so the blob stretches, splits a little and regroups as it dances after the pointer -->
@@ -112,14 +105,6 @@ a:focus-visible::before,button:not(.gb):focus-visible::before{content:"";positio
 </g>
 </g>
 </g>
-<!-- the bubble illustration: ink outside the blob, the inverse inside it -->
-<sc-for list="{{passes}}" as="ps" hint-placeholder-count="2">
-<g mask="url(#{{ps.mask}})" filter="url(#rough)">
-<sc-for list="{{ps.shapes}}" as="sh" hint-placeholder-count="12">
-<path transform="{{sh.tf}}" d="{{sh.d}}" fill="{{sh.fill}}" stroke="{{sh.stroke}}" stroke-width="{{sh.sw}}" stroke-linejoin="round" stroke-linecap="round"></path>
-</sc-for>
-</g>
-</sc-for>
 </svg>
 <div data-pscroll="1" style="position: absolute; inset: 0; z-index: auto; overflow-y: auto">
 <!-- scroll paging hand-off links (hidden): previous / next page in the home → menu → about → contact chain -->
@@ -148,22 +133,21 @@ a:focus-visible::before,button:not(.gb):focus-visible::before{content:"";positio
 </figure>
 <!-- the piece: set like a poem, narrow column, generous leading; placeholder until Ben's text arrives -->
 <section aria-label="About" style="max-width: 400px; padding-top: 4vh">
-<h1 style="margin: 0 0 18px; font-size: 22px; font-weight: 400; letter-spacing: -0.035em; line-height: 1.25">who, me?</h1>
-<div style="font-size: 14px; line-height: 1.75; color: #1E1E1C">
-<p style="margin: 0 0 18px">as a kid you might find me binging Avatar: The Last Airbender on Nickelodeon, buried in a good book or coming up with siiiick new tricks on my old school Razor scooter. “The Illustrated Man” by Ray Bradbury along with a litany of other literature inspired me to pursue my passion for wordsmithing and storytelling. later, at the University of Denver, I was enthralled by the world of big ideas and entrepreneurship. before long my two interests merged and I found myself sitting in class at Denver Ad School.</p>
-<p style="margin: 0">I’m infinitely passionate about crafting new ideas and weaving syllables into sentences, which you’ll find me doing on the daily. you can also catch me writing poetry, short fiction, cycling, camping and traveling the world. group rides and group writes encouraged.</p>
-<!-- call button: dark glass ring with a lean phone; buzzes like a vibrating phone and then opens contact -->
-<!-- on the edge (Nov 22): below the bio, flush with the column's right edge where the lines meet Bloblurb's pale edge -->
-<div class="gv-dark" style="display: flex; justify-content: flex-end; margin-top: 22px">
-<a class="gbw callBtn" href="Contact-A.dc.html" aria-label="Contact Ben" onClick="{{callClick}}" style="width: 48px; height: 48px">
-<svg class="gbs" viewBox="0 0 160 160" aria-hidden="true" style="opacity: 0.45"><ellipse cx="80" cy="112" rx="44" ry="13" fill="#1E1E1C" fill-opacity="0.11" filter="url(#grit)"></ellipse></svg>
+<!-- call button next to "who, me?" (Nov 30, Ben; trial): a lean phone (the /b lean, at the "///" angle) in dark glass inside a thin slanted-rectangle outline (the /vii shape), with the icon set's outline shadow; buzzes like a vibrating phone and then opens contact -->
+<div class="gv-dark" style="display: flex; align-items: center; gap: 14px; margin: 0 0 18px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 400; letter-spacing: -0.035em; line-height: 1.25">who, me?</h1>
+<a class="gbw callBtn" href="Contact-A.dc.html" aria-label="Contact Ben" onClick="{{callClick}}" style="width: 50px; height: 40px">
+<svg class="gbs" viewBox="0 0 160 160" aria-hidden="true" style="opacity: 0.6"><ellipse cx="80" cy="112" rx="54.56" ry="13" fill="#1E1E1C" fill-opacity="0.11" filter="url(#grit)"></ellipse></svg>
 <span class="gbb">
-<span class="gb" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%203%20A47%2047%200%201%201%2049.99%203%20Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%203%20A47%2047%200%201%201%2049.99%203%20Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E')"><svg class="fog" aria-hidden="true"><rect width="100%" height="100%" filter="url(#gfog)"></rect></svg></span>
-<span class="gic" aria-hidden="true" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20transform%3D%22translate%2850%2050%29%20skewX%28-12%29%20translate%28-50%20-50%29%22%20d%3D%22M42%2027%20H58%20Q63%2027%2063%2032%20V68%20Q63%2073%2058%2073%20H42%20Q37%2073%2037%2068%20V32%20Q37%2027%2042%2027%20Z%20M41.5%2032%20V63.5%20H58.5%20V32%20Z%20M50%2066.6%20A2%202%200%201%200%2050%2070.6%20A2%202%200%201%200%2050%2066.6%20Z%22%20fill%3D%22black%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20transform%3D%22translate%2850%2050%29%20skewX%28-12%29%20translate%28-50%20-50%29%22%20d%3D%22M42%2027%20H58%20Q63%2027%2063%2032%20V68%20Q63%2073%2058%2073%20H42%20Q37%2073%2037%2068%20V32%20Q37%2027%2042%2027%20Z%20M41.5%2032%20V63.5%20H58.5%20V32%20Z%20M50%2066.6%20A2%202%200%201%200%2050%2070.6%20A2%202%200%201%200%2050%2066.6%20Z%22%20fill%3D%22black%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E')"></span>
-<svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#imp-raise)"><path d="M50 3 A47 47 0 1 1 49.99 3 Z" fill="none" stroke="#000" stroke-width="2.2"></path></g><g filter="url(#imp-etch)"><path transform="translate(50 50) skewX(-12) translate(-50 -50)" d="M42 27 H58 Q63 27 63 32 V68 Q63 73 58 73 H42 Q37 73 37 68 V32 Q37 27 42 27 Z M41.5 32 V63.5 H58.5 V32 Z M50 66.6 A2 2 0 1 0 50 70.6 A2 2 0 1 0 50 66.6 Z" fill="#000" fill-rule="evenodd"></path></g></svg>
+<span class="gb" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-12%200%20124%20100%22%3E%3Cpath%20d%3D%22M11.4%2018.8%20Q12.8%2014.0%2017.8%2014.0%20L103.8%2014.0%20Q108.8%2014.0%20107.4%2018.8%20L88.6%2081.2%20Q87.2%2086.0%2082.2%2086.0%20L-3.8%2086.0%20Q-8.8%2086.0%20-7.4%2081.2%20Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-12%200%20124%20100%22%3E%3Cpath%20d%3D%22M11.4%2018.8%20Q12.8%2014.0%2017.8%2014.0%20L103.8%2014.0%20Q108.8%2014.0%20107.4%2018.8%20L88.6%2081.2%20Q87.2%2086.0%2082.2%2086.0%20L-3.8%2086.0%20Q-8.8%2086.0%20-7.4%2081.2%20Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E')"><svg class="fog" aria-hidden="true"><rect width="100%" height="100%" filter="url(#gfog)"></rect></svg></span>
+<span class="gic" aria-hidden="true" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-12%200%20124%20100%22%3E%3Cpath%20transform%3D%22translate%2850%2050%29%20skewX%28-16.7%29%20translate%28-50%20-50%29%22%20d%3D%22M42%2027%20H58%20Q63%2027%2063%2032%20V68%20Q63%2073%2058%2073%20H42%20Q37%2073%2037%2068%20V32%20Q37%2027%2042%2027%20Z%20M41.5%2032%20V63.5%20H58.5%20V32%20Z%20M50%2066.6%20A2%202%200%201%200%2050%2070.6%20A2%202%200%201%200%2050%2066.6%20Z%22%20fill%3D%22black%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-12%200%20124%20100%22%3E%3Cpath%20transform%3D%22translate%2850%2050%29%20skewX%28-16.7%29%20translate%28-50%20-50%29%22%20d%3D%22M42%2027%20H58%20Q63%2027%2063%2032%20V68%20Q63%2073%2058%2073%20H42%20Q37%2073%2037%2068%20V32%20Q37%2027%2042%2027%20Z%20M41.5%2032%20V63.5%20H58.5%20V32%20Z%20M50%2066.6%20A2%202%200%201%200%2050%2070.6%20A2%202%200%201%200%2050%2066.6%20Z%22%20fill%3D%22black%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E')"></span>
+<svg class="ico" viewBox="-12 0 124 100" aria-hidden="true"><g filter="url(#imp-raise)"><path d="M11.4 18.8 Q12.8 14.0 17.8 14.0 L103.8 14.0 Q108.8 14.0 107.4 18.8 L88.6 81.2 Q87.2 86.0 82.2 86.0 L-3.8 86.0 Q-8.8 86.0 -7.4 81.2 Z" fill="none" stroke="#000" stroke-width="2.2"></path></g><g filter="url(#imp-etch)"><path transform="translate(50 50) skewX(-16.7) translate(-50 -50)" d="M42 27 H58 Q63 27 63 32 V68 Q63 73 58 73 H42 Q37 73 37 68 V32 Q37 27 42 27 Z M41.5 32 V63.5 H58.5 V32 Z M50 66.6 A2 2 0 1 0 50 70.6 A2 2 0 1 0 50 66.6 Z" fill="#000" fill-rule="evenodd"></path></g></svg>
 </span>
 </a>
 </div>
+<div style="font-size: 14px; line-height: 1.75; color: #1E1E1C">
+<p style="margin: 0 0 18px">as a kid you might find me binging Avatar: The Last Airbender on Nickelodeon, buried in a good book or coming up with siiiick new tricks on my old school Razor scooter. “The Illustrated Man” by Ray Bradbury along with a litany of other literature inspired me to pursue my passion for wordsmithing and storytelling. later, at the University of Denver, I was enthralled by the world of big ideas and entrepreneurship. before long my two interests merged and I found myself sitting in class at Denver Ad School.</p>
+<p style="margin: 0">I’m infinitely passionate about crafting new ideas and weaving syllables into sentences, which you’ll find me doing on the daily. you can also catch me writing poetry, short fiction, cycling, camping and traveling the world. group rides and group writes encouraged.</p>
 </div>
 </section>
 </main>
@@ -266,35 +250,6 @@ class Component extends DCLogic {
     return d + ' Z';
   }
   // t = cursor travel: each lobe drifts at its own speed and swells/settles, so the shape keeps shifting as you move
-  vblob(seed, cx, cy, rx, ry, n, t) {
-    t = t || 0;
-    const r = this.rng(seed), harm = [];
-    const rot = (r() - 0.5) * 2.2, sx = 0.75 + r() * 0.55, sy = 0.75 + r() * 0.55, wob = 0.22 + r() * 0.34;
-    for (let k = 2; k <= 6; k++) {
-      const a0 = (r() * 2 - 1) * wob / (k * 0.7);
-      const base = a0 * (1 + 0.45 * Math.sin(k * 1.7 + r() * 3)) + (r() < 0.35 ? (0.08 + r() * 0.08) / k : 0), p0 = r() * 6.283, sp = (r() * 2 - 1) * (0.6 + r() * 0.9), q = r() * 6.283;
-      harm.push({ k: k, a: base * (0.55 + 0.8 * Math.abs(Math.sin(t * 0.7 + q))) + (0.07 / k) * Math.sin(t * 1.1 + q * 2), p: p0 + t * sp });
-    }
-    const pts = [], c = Math.cos(rot), sn = Math.sin(rot);
-    for (let i = 0; i < n; i++) {
-      const t = (i / n) * 6.283; let f = 1;
-      harm.forEach((h) => { f += h.a * Math.sin(h.k * t + h.p); });
-      f = Math.max(0.35, f);
-      const x = Math.cos(t) * rx * sx * f, y = Math.sin(t) * ry * sy * f;
-      pts.push([cx + x * c - y * sn, cy + x * sn + y * c]);
-    }
-    let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
-    for (let i = 0; i < n; i++) {
-      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
-      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
-    }
-    return d + ' Z';
-  }
-  mix(h1, h2, t) {
-    const a = parseInt(h1.slice(1), 16), b = parseInt(h2.slice(1), 16);
-    const c = (sh) => Math.round(((a >> sh) & 255) * (1 - t) + ((b >> sh) & 255) * t);
-    return 'rgb(' + c(16) + ',' + c(8) + ',' + c(0) + ')';
-  }
   renderVals() {
     const o = !!this.state.openG;
     // randomised per visit: palette pairing and shapes (homepage palettes; the core lifted so it reads as a third colour)
@@ -316,77 +271,13 @@ class Component extends DCLogic {
       core: this.sblob(sd + 4, cx + ox, cy + oy, rx * 0.55, ry * 0.5, rot - 0.4, 0.38, 9, t * 1.2),
       cHalo: hsl(H2, 62 + r() * 22, 82 + r() * 7), cMid: hsl(H, 40 + r() * 30, 42 + r() * 14), cCore: hsl(H3, 48 + r() * 24, 26 + r() * 10)
     };
-    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const on = this.state.mx !== null, dx = on ? this.state.mx - cx : 0, dy = on ? this.state.my - cy : 0;
-    // the whole blob follows the cursor as one (same reach as before); near the copy's height it stops short of the text's left edge
-    const TX = 660, TY0 = 240, TY1 = 620, K = 0.75;
-    let tx = cx + dx * K; const ty = cy + dy * K;
-    if (ty > TY0 - 150 && ty < TY1 + 150) tx = Math.min(tx, Math.max(cx, TX - 160));
     // subtle drift only: the blob leans toward the cursor (max 28px across, 20px up/down), no reshaping
     const still = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sx = Math.max(-28, Math.min(28, dx * 0.06)), sy = Math.max(-20, Math.min(20, dy * 0.06));
     b.t = still ? 'none' : 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px)';
-    // ---------- bubble illustration (all ink silhouettes, details cut out), arcing up toward the copy ----------
-    const INK = '#1E1E1C', GR = '#F1F1EE';
-    const C = (x, y, rr) => 'M' + (x + rr) + ' ' + y + ' A' + rr + ' ' + rr + ' 0 1 0 ' + (x - rr) + ' ' + y + ' A' + rr + ' ' + rr + ' 0 1 0 ' + (x + rr) + ' ' + y + ' Z';
-    const star = (x, y, k) => { const q = (a, b2) => (x + a * k).toFixed(1) + ' ' + (y + b2 * k).toFixed(1); return 'M' + q(0, -16) + ' C' + q(2, -4) + ' ' + q(4, -2) + ' ' + q(16, 0) + ' C' + q(4, 2) + ' ' + q(2, 4) + ' ' + q(0, 16) + ' C' + q(-2, 4) + ' ' + q(-4, 2) + ' ' + q(-16, 0) + ' C' + q(-4, -2) + ' ' + q(-2, -4) + ' ' + q(0, -16) + ' Z'; };
-    const E = (x, y, ax, ay) => 'M' + (x + ax) + ' ' + y + ' A' + ax + ' ' + ay + ' 0 1 0 ' + (x - ax) + ' ' + y + ' A' + ax + ' ' + ay + ' 0 1 0 ' + (x + ax) + ' ' + y + ' Z';
-    const BUB = [
-      [{ k: 'body', d: 'M-6 38 C-30 38 -50 22 -50 0 C-50 -24 -26 -40 0 -40 C26 -40 50 -24 50 0 C50 24 28 40 4 40 C-2 46 -14 54 -28 56 C-20 50 -14 44 -6 38 Z' }, { k: 'dot', d: C(-16, 0, 4.5) + ' ' + C(0, 0, 4.5) + ' ' + C(16, 0, 4.5) }],
-      [{ k: 'body', d: 'M-40 10 A18 18 0 0 1 -30 -20 A22 22 0 0 1 4 -36 A22 22 0 0 1 36 -18 A18 18 0 0 1 40 14 A20 20 0 0 1 10 34 A22 22 0 0 1 -28 30 A16 16 0 0 1 -40 10 Z ' + C(-46, 44, 7) + ' ' + C(-58, 58, 4) }, { k: 'dot', d: star(-6, -4, 1.05) + ' ' + star(18, -15, 0.48) + ' ' + star(17, 13, 0.58) + ' ' + star(-24, 15, 0.38) + ' ' + star(4, 20, 0.3) }],
-      [{ k: 'body', d: 'M-58 0 C-58 -26 -30 -36 0 -36 C32 -36 58 -26 58 0 C58 24 34 34 4 34 L-16 34 L-34 50 L-30 31 C-48 27 -58 16 -58 0 Z' }, { k: 'dot', d: 'M-21.8 22 L-18.2 22 L-18.8 -8 L-21.2 -8 Z M-1.8 22 L1.8 22 L1.2 -14 L-1.2 -14 Z M17.2 22 L20.8 22 L20.2 -5 L17.8 -5 Z' + ' ' + E(-25, -10, 4.2, 3) + ' ' + E(-16, -12, 4.5, 3.2) + ' ' + E(-21, -17, 4, 3.4) + ' ' + E(-14, -4, 3.6, 2.6) + ' ' + E(-26, -2, 3.4, 2.6) + ' ' + E(-19, -6, 3.6, 2.8) + ' ' + E(-5, -16, 4.2, 3) + ' ' + E(4, -18, 4.5, 3.2) + ' ' + E(-1, -23, 4, 3.4) + ' ' + E(6, -10, 3.6, 2.6) + ' ' + E(-6, -8, 3.4, 2.6) + ' ' + E(1, -12, 3.6, 2.8) + ' ' + E(14, -7, 4.2, 3) + ' ' + E(23, -9, 4.5, 3.2) + ' ' + E(18, -14, 4, 3.4) + ' ' + E(25, -1, 3.6, 2.6) + ' ' + E(13, 1, 3.4, 2.6) + ' ' + E(20, -3, 3.6, 2.8) }, { k: 'ink', d: 'M-21.8 15.4 L-19.4 15.4 M-20.6 8.5 L-18.2 8.5 M-21.8 1.6 L-20 1.6 M-1.8 14.1 L0.6 14.1 M-0.6 5.8 L1.8 5.8 M-1.8 -2.5 L0 -2.5 M17.2 16.1 L19.6 16.1 M18.4 9.8 L20.8 9.8 M17.2 3.6 L19 3.6', w: 1.3 }, { k: 'cut', d: 'M-32 23 L32 23', w: 2 }],
-      [{ k: 'body', d: 'M-44 -34 L44 -34 Q54 -34 54 -24 L54 22 Q54 32 44 32 L-10 32 L-28 48 L-24 32 L-44 32 Q-54 32 -54 22 L-54 -24 Q-54 -34 -44 -34 Z' }, { k: 'cut', d: 'M-29 -11 C-28 -22 -11 -23 -11 -10 C-11 -2 -20 0 -20 7 M0 -17 L2 5 M11 -11 C12 -22 29 -23 29 -10 C29 -2 20 0 20 7', w: 4.2 }, { k: 'dot', d: C(-20, 16, 3.2) + ' ' + C(2.5, 15, 3.2) + ' ' + C(20, 16, 3.2) }]
-      ,
-      // a row of eyeballs, pupils glancing toward the cursor
-      [{ k: 'body', d: 'M-40 -32 L40 -32 C58 -32 66 -18 66 -2 C66 16 56 30 38 30 L18 30 L28 48 L4 30 L-40 30 C-58 30 -66 16 -66 -2 C-66 -18 -58 -32 -40 -32 Z' }, { k: 'dot', ring: true, d: C(-36, -2, 10.5) + ' ' + C(-12, -2, 10.5) + ' ' + C(12, -2, 10.5) + ' ' + C(36, -2, 10.5) }, { k: 'pupil', eyes: [-36, -12, 12, 36] }]
-      ,
-      // an ear, listening
-      [{ k: 'body', d: 'M-6 38 C-30 38 -50 22 -50 0 C-50 -24 -26 -40 0 -40 C26 -40 50 -24 50 0 C50 24 28 40 4 40 C-2 46 -14 54 -28 56 C-20 50 -14 44 -6 38 Z' }, { k: 'dot', d: 'M-30 -40 C-30 -66 0 -78 22 -70 C46 -62 54 -34 46 -12 C40 4 26 12 22 30 C18 50 4 64 -12 62 C-26 60 -30 48 -24 40 C-20 34 -14 30 -16 20 C-18 10 -30 0 -30 -40 Z', sub: 'translate(0 -2) scale(0.42)' }, { k: 'ink', d: 'M-12 -34 C-6 -54 24 -52 28 -30 C30 -14 16 -6 10 6 C6 14 -2 14 -4 6', w: 7, sub: 'translate(0 -2) scale(0.42)' }],
-      // a road bicycle (drop bars)
-      [{ k: 'body', d: 'M-58 0 C-58 -26 -30 -36 0 -36 C32 -36 58 -26 58 0 C58 24 34 34 4 34 L-16 34 L-34 50 L-30 31 C-48 27 -58 16 -58 0 Z' }, { k: 'cut', d: C(-24, 8, 14) + ' ' + C(24, 8, 14) + ' M-24 8 L-7 -11 L15 -11 L1 8 Z M1 8 L-7 -11 M15 -11 L24 8 M15 -11 L18 -16 C25 -17 27 -10 22 -7 M-13 -14 L-1 -14', w: 2.8 }, { k: 'spokes', wheels: [[-24, 8, 1], [24, 8, 1.4]] }]
-    ];
-    // positions: lower left, rising toward the headline; the blob's home sits over the third
-    // the arc: eyes → sparkle cloud → road bike → ?!? (dots, trees and ear sit this one out)
-    // quieter + more room: slightly smaller, nudged up-left so the headline has space
-    // arc rising from the lower left toward the headline (shifted with the copy so the headline keeps its breathing room)
-    const PP = [null, [422, 510, -7, 0.7], null, [705, 392, -2, 0.77], [275, 566, -10, 0.65], null, [565, 452, -4, 0.72]];
-    // trial: just the sparkly thought bubble, larger, sitting by the blob's home so it starts half-flipped
-    const ONE = false; // the arc is the chosen layout (the cluster is saved on the illustration board)
-    // the cluster: all roughly the same size
-    const PP1 = [null, [640, 560, -6, 1.12], [420, 470, -8, 0.98], [790, 470, -3, 1.0], [455, 690, 4, 0.9], [600, 375, 5, 1.08], [665, 745, -4, 0.95]];
-    const passes = [false, true].map((inside) => {
-      // in the arc the bubbles are printed in the soft caption grey so the copy stays the darkest thing on the page
-      const tone = ONE ? INK : '#6B6B64';
-      const main = inside ? GR : tone, counter = inside ? tone : GR, shapes = [];
-      BUB.forEach((parts, i) => {
-        const pp = ONE ? PP1[i] : PP[i];
-        if (!pp) return;
-        const tf = 'translate(' + pp[0] + ' ' + pp[1] + ') rotate(' + pp[2] + ') scale(' + pp[3] + ')', line = false; // all solid ink silhouettes
-        parts.forEach((pt) => {
-          if (pt.k === 'body') shapes.push(line ? { tf: tf, d: pt.d, fill: 'none', stroke: main, sw: 3.4 } : { tf: tf, d: pt.d, fill: main, stroke: 'none', sw: 0 });
-          else if (pt.k === 'cut') shapes.push({ tf: tf + (pt.sub ? ' ' + pt.sub : ''), d: pt.d, fill: 'none', stroke: line ? main : counter, sw: line ? Math.min(pt.w, 3.4) : pt.w });
-          else if (pt.k === 'pupil') {
-            // pupils look toward the cursor (or straight ahead when it's away)
-            const ang = this.state.mx === null ? 0 : Math.atan2(this.state.my - pp[1], this.state.mx - pp[0]) - pp[2] * Math.PI / 180;
-            const ox = this.state.mx === null ? 3 : Math.cos(ang) * 4.5, oy = this.state.mx === null ? 1.5 : Math.sin(ang) * 4.5;
-            shapes.push({ tf: tf, d: pt.eyes.map((ex) => C(+(ex + ox).toFixed(1), +(-2 + oy).toFixed(1), 5.2)).join(' '), fill: main, stroke: 'none', sw: 0 });
-          }
-          else if (pt.k === 'spokes') {
-            // the wheels turn as the cursor moves (each at its own speed); still when the cursor rests
-            const turn = (this.state.travel || 0) / 38;
-            const d = pt.wheels.map((w) => { let out = ''; for (let q = 0; q < 3; q++) { const a = turn * w[2] + q * Math.PI / 3, dx = Math.cos(a) * 12, dy = Math.sin(a) * 12; out += 'M' + (w[0] - dx).toFixed(1) + ' ' + (w[1] - dy).toFixed(1) + ' L' + (w[0] + dx).toFixed(1) + ' ' + (w[1] + dy).toFixed(1) + ' '; } return out; }).join('');
-            shapes.push({ tf: tf, d: d, fill: 'none', stroke: line ? main : counter, sw: 1.3 });
-          }
-          else if (pt.k === 'mainfill') shapes.push({ tf: tf + (pt.sub ? ' ' + pt.sub : ''), d: pt.d, fill: main, stroke: 'none', sw: 0 });
-          else if (pt.k === 'ink') shapes.push({ tf: tf + (pt.sub ? ' ' + pt.sub : ''), d: pt.d, fill: 'none', stroke: main, sw: pt.w });
-          else if (pt.ring && line) shapes.push({ tf: tf, d: pt.d, fill: 'none', stroke: main, sw: 2.2 });
-          else shapes.push({ tf: tf + (pt.sub ? ' ' + pt.sub : ''), d: pt.d, fill: line ? main : counter, stroke: 'none', sw: 0 });
-        });
-      });
-      return { mask: inside ? 'inBlob' : 'outBlob', shapes: shapes };
-    });
     return { callClick: (e) => this.callFlip(e),
-      b: b, passes: [],
+      b: b,
       onMove: (e) => {
         const r0 = e.currentTarget.getBoundingClientRect();
         // map to the blob's 1440x900 (slice) space

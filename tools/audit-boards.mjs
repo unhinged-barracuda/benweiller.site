@@ -23,7 +23,7 @@ import { ROUTES } from './routes.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = path.join(ROOT, 'tools/audit-baseline.json');
 export const KEYS = ['force', 'outside', 'repeat', 'dead'];
-export const SITE_FILES = ['tools/build.mjs', 'src/dc-lite.js', 'src/fastblob.js', 'src/stampcache.js'];
+export const SITE_FILES = ['tools/build.mjs', 'src/dc-lite.js', 'src/fastblob.js'];
 
 const KF = /@keyframes\s+([\w-]+)\s*\{(?:[^{}]*\{[^}]*\})*[^}]*\}/g;
 const MEDIA = /(@media[^{]*)\{((?:[^{}]*\{[^}]*\})*[^}]*)\}/g;
@@ -59,30 +59,50 @@ function unreadState(script) {
   return objectKeys(code, m.index + m[0].length - 1).filter((k) => !new RegExp('state\\.' + k.replace(/\$/g, '\\$') + '(?![\\w$])').test(code));
 }
 
-// the top-level keys of renderVals()'s returned object
-function returnedKeys(script) {
-  const at = script.indexOf('renderVals()');
-  if (at < 0) return [];
-  const end = script.indexOf('\n  }\n', at);
-  const ret = script.lastIndexOf('\n    return {', end > 0 ? end : script.length) + 1; // the method's own return (4 spaces in), not one inside a .map()
-  if (ret <= at) return [];
+// the index just past a string or comment that starts at i (or i itself when none does)
+function skip(s, i) {
+  const ch = s[i];
+  if (ch === '/' && s[i + 1] === '/') { const e = s.indexOf('\n', i); return e < 0 ? s.length : e; }
+  if (ch === '/' && s[i + 1] === '*') return s.indexOf('*/', i) + 2;
+  if (ch === "'" || ch === '"' || ch === '`') { for (i++; i < s.length && s[i] !== ch; i++) if (s[i] === '\\') i++; return i + 1; }
+  return i;
+}
+// the index of the bracket that closes the one at `open`
+function closeOf(s, open) {
+  let depth = 0;
+  for (let i = open; i < s.length; i++) {
+    const j = skip(s, i); if (j !== i) { i = j - 1; continue; }
+    if ('{[('.includes(s[i])) depth++;
+    else if ('}])'.includes(s[i]) && --depth === 0) return i;
+  }
+  return s.length;
+}
+
+// every value the script hands the markup: the keys of each object a renderVals method returns, directly
+// (return { … }), through Object.assign(…, { … }), or from a helper method whose result it passes on
+// (const o = this.renderVals0(); return Object.assign(o, { … })), so a value built anywhere on the way is checked
+function returnedKeys(script, name = 'renderVals', seen = new Set()) {
+  if (seen.has(name)) return [];
+  seen.add(name);
+  const def = script.match(new RegExp('\\n  ' + name + '\\(\\) \\{'));
+  if (!def) return [];
+  const open = def.index + def[0].length - 1, end = closeOf(script, open), body = script.slice(open, end);
   const keys = [];
-  let depth = 0, start = true;
-  for (let i = script.indexOf('{', ret); i < script.length; i++) {
-    if (i === script.indexOf('{', ret)) { depth = 1; start = true; continue; }
-    const ch = script[i];
-    if (ch === '/' && script[i + 1] === '/') { i = script.indexOf('\n', i); continue; }
-    if (ch === '/' && script[i + 1] === '*') { i = script.indexOf('*/', i) + 1; continue; }
-    if (ch === "'" || ch === '"' || ch === '`') { for (i++; i < script.length && script[i] !== ch; i++) if (script[i] === '\\') i++; start = false; continue; }
-    if ('{[('.includes(ch)) { depth++; if (depth === 1) start = true; continue; }
-    if ('}])'.includes(ch)) { depth--; if (depth === 0) break; continue; }
-    if (depth !== 1) continue;
-    if (ch === ',') { start = true; continue; }
-    if (start && /\s/.test(ch)) continue;
-    if (start) {
-      const m = script.slice(i).match(/^([A-Za-z_$][\w$]*)\s*(:|,|\})/);
-      if (m) keys.push(m[1]);
-      start = false;
+  // the method's own return statements (one level in), not ones inside callbacks
+  let depth = 0;
+  for (let i = 0; i < body.length; i++) {
+    const j = skip(body, i); if (j !== i) { i = j - 1; continue; }
+    const ch = body[i];
+    if ('{[('.includes(ch)) { depth++; continue; }
+    if ('}])'.includes(ch)) { depth--; continue; }
+    if (depth !== 1 || !/^return\b/.test(body.slice(i, i + 7)) || /[\w$]/.test(body[i - 1])) continue;
+    const expr = body.slice(i + 6).trimStart(), at = open + i + 6 + (body.length - i - 6 - expr.length);
+    if (expr[0] === '{') keys.push(...objectKeys(script, at));
+    const asg = expr.match(/^Object\.assign\(\s*([A-Za-z_$][\w$]*)\s*,\s*\{/);
+    if (asg) {
+      keys.push(...objectKeys(script, at + asg[0].length - 1));
+      const from = body.match(new RegExp('\\b(?:const|let|var)\\s+' + asg[1] + '\\s*=\\s*this\\.([A-Za-z_$][\\w$]*)\\(\\)'));
+      if (from) keys.push(...returnedKeys(script, from[1], seen));
     }
   }
   return keys;
@@ -136,6 +156,20 @@ export function auditBoard(src) {
   unreadState(script).forEach((k) => f.dead.push('state nothing reads: ' + k));
   returnedKeys(script).filter((k) => !new RegExp('\\{\\{\\s*' + k.replace(/\$/g, '\\$') + '\\b').test(markup))
     .forEach((k) => f.dead.push('value the markup never uses: ' + k));
+  // methods nothing calls (React's own lifecycle methods aside), wherever they sit, even on the end of another line
+  const LIFE = new Set(['constructor', 'render', 'renderVals', 'componentDidMount', 'componentDidUpdate', 'componentWillUnmount']);
+  [...new Set([...script.matchAll(/(?:\n|\}) +([A-Za-z_$][\w$]*)\([^()]*\) \{/g)].map((m) => m[1]))]
+    .filter((m) => !LIFE.has(m) && !new RegExp('this\\.' + m.replace(/\$/g, '\\$') + '(?![\\w$])').test(script))
+    .forEach((m) => f.dead.push('method nothing calls: ' + m));
+  // handlers and methods with nothing in them (an empty () => {} wired to the markup, an empty method)
+  [...script.matchAll(/([A-Za-z_$][\w$]*)\s*:\s*\([\w$, ]*\)\s*=>\s*\{\s*\}|(?:\n|\}) +([A-Za-z_$][\w$]*)\([^()]*\)\s*\{\s*\}/g)]
+    .forEach((m) => f.dead.push('does nothing: ' + (m[1] || m[2])));
+  // svg definitions nothing points to (filters, masks, clip paths, gradients, patterns, symbols); skipped when the board picks one by name at runtime
+  if (!/#\{\{/.test(rest)) {
+    [...rest.matchAll(/<(?:filter|mask|clipPath|linearGradient|radialGradient|pattern|symbol)\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1])
+      .filter((id) => !new RegExp('url\\(#' + id + '\\)|href="#' + id + '"').test(rest))
+      .forEach((id) => f.dead.push('svg definition nothing uses: #' + id));
+  }
 
   const out = Object.fromEntries(KEYS.map((k) => [k, f[k].length]));
   out.findings = f;

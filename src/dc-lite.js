@@ -7,7 +7,6 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { startFastBlob } from './fastblob.js';
-import { startStampCache } from './stampcache.js';
 
 // ---------- holes ----------
 const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
@@ -278,7 +277,6 @@ export function mount(tplEl, scriptEl, mountEl, sync) {
   const el = React.createElement(Guard, null, React.createElement(Component, props));
   if (sync) flushSync(() => reactRoot.render(el)); else reactRoot.render(el);
   if (sync) startFastBlob(mountEl, true); else requestAnimationFrame(() => startFastBlob(mountEl));
-  requestAnimationFrame(() => startStampCache(mountEl));
   // tell each image its real on-screen width before it loads (pairs, stacks and small images fetch a smaller copy;
   // still at least the screen's pixel density, so nothing gets softer). Expanded views keep the full-size copy.
   setTimeout(() => fitSizes(mountEl), 400);
