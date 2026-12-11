@@ -47,17 +47,13 @@ a:focus-visible::before,button:focus-visible::before{content:"";position:absolut
 @keyframes hbreathe{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.035) rotate(1.5deg)}}
 @keyframes hdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-12px)}}
 .hdrBack{transition:opacity 200ms ease}
-/* orbit wordmark (Nov 30, Ben): copy / writer / creative round the blob's edge in Inter regular, flat ink. the word at the top is in focus; the others fall back to 32% */
-.orbit{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
-.orbit>span{position:absolute;left:0;top:0;white-space:nowrap;line-height:1;color:#1E1E1C;opacity:0.32;transition:opacity 0.5s ease}
-.orbit>span.on{opacity:1}
 .hdrBack:hover{opacity:0.6}
 .hdrBack line{stroke:#1E1E1C}
 /* header "///", back arrow and menu words stay solid ink on contact (desktop, Nov 29, Ben) */
 @media (prefers-reduced-motion: reduce){.burger line,.drawer a,.icons a{transition:none}.hbreathe,.hdrift{animation:none}}
 </style>
 </helmet>
-<div onMouseMove="{{h_onMove}}" onMouseLeave="{{h_onLeave}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #F1F1EE; color: #1E1E1C; font-family: 'Inter', system-ui, sans-serif">
+<div style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #F1F1EE; color: #1E1E1C; font-family: 'Inter', system-ui, sans-serif">
 <svg aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position: absolute; inset: 0; pointer-events: none">
 <defs>
 <filter id="grainBlurXL" x="-50%" y="-50%" width="200%" height="200%">
@@ -78,7 +74,7 @@ a:focus-visible::before,button:focus-visible::before{content:"";position:absolut
 <filter id="pGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0 0.3  0 0 0 0.10 0"></feColorMatrix></filter>
 </defs>
 
-<!-- the homepage blob (same shape and endless morph and colour shift), scaled down and set beneath the icons. on contact it moves on its own (Nov 29, Ben): no cursor pull, so the cursor only plays with the glass wordmark -->
+<!-- the homepage blob (same shape and endless morph and colour shift), scaled down and set beneath the icons. on contact it moves on its own (Nov 29, Ben), with no cursor pull -->
 <g transform="{{h_place}}">
 <g class="hdrift">
 <path d="{{h_haloPath}}" fill="{{h_halo}}" filter="url(#grainBlurXL)" opacity="0.95"></path>
@@ -93,8 +89,6 @@ a:focus-visible::before,button:focus-visible::before{content:"";position:absolut
 <rect width="1440" height="900" filter="url(#pGrain)"></rect>
 </svg>
 
-<!-- orbit wordmark (Nov 30, Ben; from the 3d thread's handoff contact-orbit-wordmark.md and its WM-Lockups-Motion board, 7 · orbit with the slashes): copy / writer / creative spaced 120° apart round the blob's edge, where the body fades into the halo, each turned to follow it. cursor travel over or around the blob slowly turns the ring; when the cursor stops it glides on until a new word reaches the top, in focus. the blob is unchanged. decorative: no focus, one label -->
-<div class="orbit" ref="{{or_set}}" role="img" aria-label="copy / writer / creative"><span aria-hidden="true">copy /</span><span aria-hidden="true">writer /</span><span aria-hidden="true">creative /</span></div>
 <div data-pscroll="1" style="position: absolute; inset: 0; z-index: auto; overflow-y: auto; display: grid; grid-template-rows: auto auto 1fr">
 <!-- scroll paging (desktop, Nov 24, Ben): contact is the end of the chain going down; scrolling / swiping up (or ↑ / page up) goes back to about. hidden hand-off link: -->
 <a data-next="prev" href="About-A.dc.html" tabindex="-1" aria-hidden="true" style="display: none">previous</a>
@@ -185,18 +179,13 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.hph = []; for (let i = 0; i < 400; i++) this.hph.push(Math.random() * Math.PI * 2); this.state = { htravel: 0, openG: false }; }
   componentDidMount() {
     this.psMount();
-    this.orReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
-    this.orM = { rot: 0, last: null, moved: -9, settle: null, word: 0, at: null };
-    this.orT0 = performance.now();
-    const orLoop = () => { this.orFrame(); this.orRaf = requestAnimationFrame(orLoop); };
-    this.orRaf = requestAnimationFrame(orLoop);
     // on contact the blob moves on its own (Nov 29, Ben): its morph and colour wander run on time, about 85 units a second, the pace of an easy cursor
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const t0 = performance.now();
     const tick = (now) => { this.hRaf = requestAnimationFrame(tick); if (now - (this.hLastT || 0) < 33) return; this.hLastT = now; this.setState({ htravel: (now - t0) / 1000 * 85 }); };
     this.hRaf = requestAnimationFrame(tick);
   }
-  componentWillUnmount() { this.psUnmount(); cancelAnimationFrame(this.orRaf); cancelAnimationFrame(this.hRaf); }
+  componentWillUnmount() { this.psUnmount(); cancelAnimationFrame(this.hRaf); }
   // smooth, non-repeating wander in roughly [-1, 1], zero at t = 0
   hn(key, t) {
     const f = [0.37, 0.71, 1.13, 1.79];
@@ -255,48 +244,6 @@ class Component extends DCLogic {
     s = Math.max(0, Math.min(100, s)); l = Math.max(0, Math.min(100, l));
     return 'hsl(' + h.toFixed(1) + ',' + s.toFixed(1) + '%,' + l.toFixed(1) + '%)';
   }
-  // ── orbit wordmark (Nov 30, Ben): one loop moves the ring and its focus; the blob's body comes from renderVals (this.orB) ──
-  // cursor travel over or around the blob (within 1.6 × the ring's radius of its centre) turns it 0.1° a pixel, clockwise (Nov 30, Ben: slower, and only near the blob);
-  // elsewhere on the page the cursor leaves it alone. reduced motion: it doesn't turn
-  orMove(e) {
-    const m = this.orM, el = this.orEl;
-    if (!m.at || !el) return;
-    const page = el.parentNode.getBoundingClientRect();
-    if (Math.hypot(e.clientX - page.left - m.at[0], e.clientY - page.top - m.at[1]) > m.at[2] * 1.6) { m.last = null; return; }
-    if (m.last) {
-      const d = Math.hypot(e.clientX - m.last[0], e.clientY - m.last[1]);
-      if (d) { if (!this.orReduce) m.rot += d * 0.1; m.settle = null; m.moved = this.orNow(); }
-    }
-    m.last = [e.clientX, e.clientY];
-  }
-  orNow() { return (performance.now() - this.orT0) / 1000; }
-  orFrame() {
-    const el = this.orEl, B = this.orB, m = this.orM, t = this.orNow();
-    if (!el || !B) return;
-    // when the cursor has stopped for 0.25s, glide on clockwise (1.8s, ease-out) until the next word, never the one last settled, reaches the top
-    if (!m.settle && m.moved > 0 && t - m.moved > 0.25) {
-      const next = [0, 1, 2].filter((i) => i !== m.word).map((i) => ({ i: i, d: ((-(i * 120 + m.rot) % 360) + 360) % 360 })).sort((a, b) => a.d - b.d)[0];
-      m.settle = { from: m.rot, to: m.rot + next.d, t0: t, dur: this.orReduce ? 0.001 : 1.8 }; m.word = next.i; m.moved = -9;
-    }
-    if (m.settle) { const q = Math.min(1, (t - m.settle.t0) / m.settle.dur); m.rot = m.settle.from + (m.settle.to - m.settle.from) * (1 - Math.pow(1 - q, 3)); if (q >= 1) m.settle = null; }
-    // the svg is a 1440 × 900 viewBox with slice: one scale, centred; blob space → viewBox is h_place (translate PX PY, scale SC, translate −bx −by)
-    const page = el.parentNode.getBoundingClientRect(), s = Math.max(page.width / 1440, page.height / 900), k = s * B.SC;
-    // a circle, so the words sit on a perfect triangle round the body's centre (Nov 30, Ben); its radius is the mean of 1.13 × the body's width radius and 1.31 × its height radius
-    const goal = [(page.width - 1440 * s) / 2 + s * (B.PX + B.SC * (B.cx - B.bx)), (page.height - 900 * s) / 2 + s * (B.PY + B.SC * (B.cy - B.by)), (B.rx * 1.13 + B.ry * 1.31) / 2 * k];
-    // the ring rides the blob, easing 4% of the way each frame so it never jumps
-    m.at = m.at ? m.at.map((v, i) => v + (goal[i] - v) * 0.04) : goal;
-    const [x, y, R] = m.at;
-    el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
-    el.style.fontSize = (18 * s).toFixed(1) + 'px';
-    let best = 1e9, focus = 0;
-    [...el.children].forEach((sp, i) => {
-      // each word on the ring, clockwise from the top, turned to face out
-      const a = i * 120 + m.rot, r = a * Math.PI / 180;
-      sp.style.transform = 'translate(' + (R * Math.sin(r)).toFixed(1) + 'px,' + (-R * Math.cos(r)).toFixed(1) + 'px) rotate(' + a.toFixed(1) + 'deg) translate(-50%,-50%)';
-      const up = Math.abs(((((a % 360) + 540) % 360) - 180)); if (up < best) { best = up; focus = i; }
-    });
-    [...el.children].forEach((sp, i) => sp.classList.toggle('on', i === focus));
-  }
   renderVals() {
     // the homepage blob: same starting shape, same morph and colour wander, here driven by time (see componentDidMount) with no cursor pull.
     // its own palette here (Nov 30, Ben; like Contact-C, no orange): starts magenta with a green accent and a pink halo, then the body roams the whole wheel, the accent stays roughly across from it and the halo trails it
@@ -326,8 +273,6 @@ class Component extends DCLogic {
     // set left of the ask ahead copy (the homepage centres it); everything else is the homepage blob
     // alt 2: the homepage blob scaled down and set beneath the icon cluster (the cluster's own blob sat at 390, 380)
     const SC = 0.5, PX = 390, PY = 380;
-    // the orbit reads this moment's body from here: its centre and radii
-    this.orB = { bx: bx, by: by, PX: PX, PY: PY, SC: SC, cx: cx, cy: cy, rx: rx, ry: ry };
     return {
       xDispG: this.state.openG ? 'none' : 'flex', openClsG: this.state.openG ? 'open' : '', openStrG: this.state.openG ? 'true' : 'false', drawerVisG: this.state.openG ? 'visible' : 'hidden', tabG: this.state.openG ? '0' : '-1',
       icoLabelG: this.state.openG ? 'Close menu' : 'Open menu',
@@ -337,10 +282,7 @@ class Component extends DCLogic {
       h_halo: halo, h_accent: accent, h_mid: mid, h_core: core,
       // text colours from the blob: purple = the halo's hue deepened to read on the page; deep = the core's hue nudged toward the halo (deep blue at the start)
       h_purple: this.hhsl(haloH, 48 + 10 * this.hn(12, tc), 46), h_deep: this.hhsl(H + 12 + 20 * this.hn(4, tc), 62 + 12 * this.hn(5, tc), 28),
-      h_haloPath: haloPath, h_accentPath: accentPath, h_midPath: midPath, h_corePath: corePath,
-      h_onMove: (e) => this.orMove(e),
-      or_set: (el) => { if (el) this.orEl = el; },
-      h_onLeave: () => { this.orM.last = null; }
+      h_haloPath: haloPath, h_accentPath: accentPath, h_midPath: midPath, h_corePath: corePath
     };
   }
 }
