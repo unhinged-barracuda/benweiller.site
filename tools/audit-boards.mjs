@@ -170,7 +170,7 @@ export function auditBoard(src) {
   // markup hidden with a fixed style or attribute (display: none, visibility: hidden, hidden) that nothing ever shows; the
   // scroll-paging links (a[data-next]) are hidden on purpose, the engine reads them
   [...markup.matchAll(/<([a-z][\w-]*)\b([^>]*)>/g)]
-    .filter(([, , at]) => !/\bdata-next=/.test(at) && (/\shidden(\s|=|$)/.test(at) || /style="[^"]*(display:\s*none|visibility:\s*hidden)[^"]*"/.test(at)) && !/style="[^"]*(display|visibility):\s*\{\{/.test(at))
+    .filter(([, , at]) => !/\bdata-next=/.test(at) && (/\shidden(\s|=|$)/.test(at.replace(/"[^"]*"/g, '""')) || /style="[^"]*(display:\s*none|visibility:\s*hidden)[^"]*"/.test(at)) && !/style="[^"]*(display|visibility):\s*\{\{/.test(at))
     .forEach(([el, tag]) => f.dead.push('markup hidden for good: <' + tag + '> ' + el.slice(0, 60)));
   // methods nothing calls (React's own lifecycle methods aside), wherever they sit, even on the end of another line
   const LIFE = new Set(['constructor', 'render', 'renderVals', 'componentDidMount', 'componentDidUpdate', 'componentWillUnmount']);
