@@ -26,7 +26,7 @@ a{color:#1E1E1C}a:hover{color:#000000}
 a:not(.xp,.fabX):focus-visible,button:not(.gb,.xp):focus-visible{position:relative;z-index:0}
 a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{content:"";position:absolute;left:-9px;right:-9px;top:-5px;bottom:-5px;z-index:-1;transform:skewX(-16.7deg);background:linear-gradient(180deg,rgba(255,255,255,0.72),rgba(255,255,255,0.36));backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);box-shadow:inset 0 1px 1px rgba(255,255,255,0.85),0 1px 10px rgba(30,30,28,0.12)}
 .xp:focus-visible,[tabindex]:not(a):not(button):focus-visible{box-shadow:0 14px 34px -8px rgba(30,30,28,0.38),0 2px 8px rgba(30,30,28,0.12)}
-.xp{display:block;padding:0;border:0;background:none;cursor:zoom-in}
+.xp{display:block;padding:0;border:0;background:none;cursor:pointer}
 /* glass buttons (lean · etched · thin ring, approved site-wide). The clear glass is the default; dark glass (.gv-dark, the carousel-arrow
    material, approved Nov 7) only changes the glass colours below, so its hover keeps the dark glass */
 :root{--gb-bg:linear-gradient(180deg,rgba(255,255,255,0.42),rgba(255,255,255,0.16));--gb-bg-hover:linear-gradient(180deg,rgba(255,255,255,0.26),rgba(255,255,255,0.06));--gb-shadow:inset 0 1px 3px rgba(255,255,255,0.32),inset 0 -2px 6px rgba(255,255,255,0.12);--gic-bg:linear-gradient(180deg,rgba(255,255,255,0.5),rgba(255,255,255,0.2))}
@@ -39,9 +39,18 @@ a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{conte
 .gic{position:absolute;inset:0;display:block;pointer-events:none;background:var(--gic-bg);backdrop-filter:blur(24px) saturate(1.1);-webkit-backdrop-filter:blur(24px) saturate(1.1);-webkit-mask-size:100% 100%;mask-size:100% 100%;transition:filter 160ms ease,background 260ms ease}
 .gv-dark{--gb-bg:linear-gradient(180deg,rgba(30,30,28,0.95),rgba(30,30,28,0.78));--gb-bg-hover:var(--gb-bg);--gb-shadow:inset 0 1px 2px rgba(255,255,255,0.25);--gic-bg:linear-gradient(180deg,rgba(30,30,28,0.97),rgba(30,30,28,0.82))}
 .gv-dark .ico{opacity:0.35}
-.gbw:hover .gb{filter:saturate(1.35) brightness(1.06);background:var(--gb-bg-hover)}
-.gbw:hover .gic{filter:saturate(1.3) brightness(1.08)}
-.gbw:hover .gbs{opacity:0.8}
+.gbw:hover .gb,.gcur .gb{filter:saturate(1.35) brightness(1.06);background:var(--gb-bg-hover)}
+.gbw:hover .gic,.gcur .gic{filter:saturate(1.3) brightness(1.08)}
+.gbw:hover .gbs,.gcur .gbs{opacity:0.8}
+/* glass cursor (site-wide, Dec 17, Ben; custom cursor /a from the ux/ui board): over anything that expands the pointer becomes a 64px
+   glass circle with the leaning expand +, trailing it slightly. built to be cheap: one cursor per page, fixed, moved by one passive
+   pointer listener (one write per animation frame, transform only, no re-render); scroll re-checks what is under the pointer; only on
+   a mouse or trackpad (touch screens keep tapping as before). keyboard focus keeps the media focus shadow */
+.gbw.gcur{position:fixed;left:0;top:0;z-index:40;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;opacity:0;transition:opacity 200ms ease,transform 140ms cubic-bezier(.3,.7,.2,1);will-change:transform}
+.gcur.on{opacity:1}
+.gcur .ic{display:none}
+.gcur[data-ic="expand"] .ic-expand{display:block}
+@media (hover: hover) and (pointer: fine){.xp{cursor:none}}
 .gbw:has(.gb:focus-visible){border-radius:50%;box-shadow:0 14px 34px -8px rgba(30,30,28,0.38),0 2px 8px rgba(30,30,28,0.12)}
 /* text links match the homepage words: grey, no underline, ink on hover */
 .tlk{color:#55554F;text-decoration:none;transition:color 200ms ease}
@@ -161,13 +170,13 @@ a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{conte
 </div>
 </div>
 </div>
-<button class="xp" type="button" onClick="{{oo0}}" aria-label="Expand: the best man scaffold wrap" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/7046990ec6917c1c2b3dc79f26e1ddcd" alt="Dropbox scaffold wrap: keep the 30 drafts of your best man speech." style="display: block; width: 100%; aspect-ratio: 1932 / 1356; object-fit: cover; background: #E9E8E2; cursor: zoom-in"></button>
-<button class="xp" type="button" onClick="{{oo1}}" aria-label="Expand: the corner building wrap" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/14aec97263f536a9c6cf48a532c3725c" alt="Dropbox corner building wrap: a wall of beach icons beside the line don’t let action cam footage of your ex at the getaway keep getting in your way." style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #E9E8E2"></button>
-<button class="xp" type="button" onClick="{{oo2}}" aria-label="Expand: the subway posters" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/1c6e16710160feb2c41c7f8d54b66e46" alt="Dropbox subway posters: those demo tracks from your college screamo band aren’t aging with grace, beside a square of music icons." style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #E9E8E2"></button>
+<button class="xp" type="button" onClick="{{oo0}}" aria-label="Expand: the best man scaffold wrap" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/7046990ec6917c1c2b3dc79f26e1ddcd" alt="Dropbox scaffold wrap: keep the 30 drafts of your best man speech." style="display: block; width: 100%; aspect-ratio: 1932 / 1356; object-fit: cover; background: #E9E8E2"></button>
+<button class="xp" type="button" onClick="{{oo1}}" aria-label="Expand: the corner building wrap" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/b76a83409a051f85635f90acd36cf29e" alt="Dropbox corner building wrap: a wall of beach icons beside the line don’t let action cam footage of your ex play games with your storage space." style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #E9E8E2"></button>
+<button class="xp" type="button" onClick="{{oo2}}" aria-label="Expand: the subway posters" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/3b27d09e8b5491a8344bfa3882660b5a" alt="Dropbox subway posters: those demo tracks of your college screamo band aren’t aging with grace, beside a square of music icons." style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #E9E8E2"></button>
 <button class="xp" type="button" onClick="{{oo3}}" aria-label="Expand: the window posters" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/19435bb261d8b69a38c2dac05fc34668" alt="Dropbox window posters: the video from your tarot card reading performance at the talent show is safely hidden away until you’re ready to remember, and the clips from your middle school rendition of Romeo and Juliet don’t cause any extra drama." style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #E9E8E2"></button>
 </section>
 
-<!-- 01: the five-phone instagram mockup full width, then the single phone (file 008); captions under each. both expand when clicked (zoom-in cursor) -->
+<!-- 01: the five-phone instagram mockup full width, then the single phone (file 008); captions under each. both expand when clicked (glass expand cursor) -->
 <section aria-label="A peek inside the box" style="padding-top: 96px">
 <div style="margin: 0 0 32px; max-width: 520px">
 <img src="/_blob/8fe9b610128664b7d7ed41a08230c953" alt="01" style="display: block; width: 104px; height: auto; margin: 0 0 16px">
@@ -175,8 +184,8 @@ a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{conte
 <p style="margin: 0; font-size: 14px; line-height: 1.55">100 days of featured memories, boxed but not forgotten.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 56px">
-<div><button class="xp" type="button" onClick="{{aa0}}" aria-label="Expand: the five phones" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/86ef0691d7b1dbaa0f00d80713a35455" alt="Dropbox Instagram posts on five phones: file 046, file 038 and file 139." style="display: block; width: 100%; aspect-ratio: 2576 / 1717; object-fit: cover; background: #E9E8E2; cursor: zoom-in"></button><p style="margin: 16px 0 0; font-size: 13px; line-height: 1.5">file 038: photos from your old but still promising hand modeling portfolio.</p><p style="margin: 2px 0 0; font-size: 13px; line-height: 1.5">file 139: all those clips you downloaded during your brief obsession with cats singing.</p></div>
-<div><button class="xp" type="button" onClick="{{aa1}}" aria-label="Expand: the single phone" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/11dd80ea59a8670b91d7cddcb43f19da" alt="Dropbox Instagram post on a phone: file 008." style="display: block; width: 100%; aspect-ratio: 2250 / 1620; object-fit: cover; background: #E9E8E2; cursor: zoom-in"></button><p style="margin: 16px 0 0; font-size: 13px; line-height: 1.5">file 008: the schematics from your first attempt at building a time machine, and your 100th attempt.</p></div>
+<div><button class="xp" type="button" onClick="{{aa0}}" aria-label="Expand: the five phones" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/86ef0691d7b1dbaa0f00d80713a35455" alt="Dropbox Instagram posts on five phones: file 046, file 038 and file 139." style="display: block; width: 100%; aspect-ratio: 2576 / 1717; object-fit: cover; background: #E9E8E2"></button><p style="margin: 16px 0 0; font-size: 13px; line-height: 1.5">file 038: photos from your old but still promising hand modeling portfolio.</p><p style="margin: 2px 0 0; font-size: 13px; line-height: 1.5">file 139: all those clips you downloaded during your brief obsession with cats singing.</p></div>
+<div><button class="xp" type="button" onClick="{{aa1}}" aria-label="Expand: the single phone" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/11dd80ea59a8670b91d7cddcb43f19da" alt="Dropbox Instagram post on a phone: file 008." style="display: block; width: 100%; aspect-ratio: 2250 / 1620; object-fit: cover; background: #E9E8E2"></button><p style="margin: 16px 0 0; font-size: 13px; line-height: 1.5">file 008: the schematics from your first attempt at building a time machine, and your 100th attempt.</p></div>
 </div>
 </section>
 
@@ -192,8 +201,8 @@ a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{conte
 <img class="asset" src="/_blob/5e6680a8bb2ed55d611e74de8743d1db" alt="The Museum of Digital Baggage banner hung across a stone archway, hosted by Dropbox." style="display: block; width: 400px; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #C9B8F0">
 </div>
 <div style="display: flex; flex-direction: column; gap: 96px">
-<button class="xp" type="button" onClick="{{aa2}}" aria-label="Expand: the museum interior" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/276dd4a41cce709747e01c0c8cf426df" alt="Inside the museum: framed digital files on dark gallery walls, from i_totally.knewit.jpeg to lovesongs_ibrokeupwith.mp3." style="display: block; width: 100%; aspect-ratio: 2600 / 1653; object-fit: cover; background: #8A8E95; cursor: zoom-in"></button>
-<button class="xp" type="button" onClick="{{aa3}}" aria-label="Expand: the second museum room" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/c0d86b150609aeb5a499554a2c559446" alt="Another museum room: whyisthis.so_catchy.mov, whyamibroke.xls and please_let.thiswork.jpg framed on the walls." style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #3A3D52; cursor: zoom-in"></button>
+<button class="xp" type="button" onClick="{{aa2}}" aria-label="Expand: the museum interior" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/276dd4a41cce709747e01c0c8cf426df" alt="Inside the museum: framed digital files on dark gallery walls, from i_totally.knewit.jpeg to lovesongs_ibrokeupwith.mp3." style="display: block; width: 100%; aspect-ratio: 2600 / 1653; object-fit: cover; background: #8A8E95"></button>
+<button class="xp" type="button" onClick="{{aa3}}" aria-label="Expand: the second museum room" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/c0d86b150609aeb5a499554a2c559446" alt="Another museum room: whyisthis.so_catchy.mov, whyamibroke.xls and please_let.thiswork.jpg framed on the walls." style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #3A3D52"></button>
 </div>
 </section>
 
@@ -204,7 +213,7 @@ a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{conte
 <h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.4">/tidying up</h2>
 <p style="margin: 0; font-size: 14px; line-height: 1.55">it’s hard to reminisce when the inside of your account looks like the floor of a messy closet. tutorial videos by organization experts, The Home Edit, show you how to organize and prioritize your digital baggage.</p>
 </div>
-<button class="xp" type="button" onClick="{{aa4}}" aria-label="Expand: the iMac" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/29eef17580a9380a4b78d827baec6dba" alt="The Dropbox YouTube channel on a desktop screen, featuring the Dropbox and The Home Edit miniseries." style="display: block; width: 100%; aspect-ratio: 1600 / 1178; object-fit: cover; background: #D4F5A2; cursor: zoom-in"></button>
+<button class="xp" type="button" onClick="{{aa4}}" aria-label="Expand: the iMac" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/29eef17580a9380a4b78d827baec6dba" alt="The Dropbox YouTube channel on a desktop screen, featuring the Dropbox and The Home Edit miniseries." style="display: block; width: 100%; aspect-ratio: 1600 / 1178; object-fit: cover; background: #D4F5A2"></button>
 </section>
 
 <!-- 04: behind the baggage (podcast). write-up, then the phone full width (expands). no audio files in our version -->
@@ -214,7 +223,7 @@ a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{conte
 <h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.4">/behind the baggage</h2>
 <p style="margin: 0; font-size: 14px; line-height: 1.55">tune in to this weekly podcast to unpack some of the crazy stories and wacky tales that live behind the digital baggage people store in their Dropbox accounts.</p>
 </div>
-<button class="xp" type="button" onClick="{{aa5}}" aria-label="Expand: the podcast phone" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/72bf2c77be85f165bc7418516586b874" alt="Behind the Baggage podcast playing on a phone: 01, lost in the mail." style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #7778F0; cursor: zoom-in"></button>
+<button class="xp" type="button" onClick="{{aa5}}" aria-label="Expand: the podcast phone" data-expand="true" style="width: 100%"><img class="asset" src="/_blob/72bf2c77be85f165bc7418516586b874" alt="Behind the Baggage podcast playing on a phone: 01, lost in the mail." style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #7778F0"></button>
 </section>
 
 <!-- 05: what's in the box? (yellow 05 icon from the old site) -->
@@ -254,6 +263,16 @@ a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{conte
 <a href="Contact-A.dc.html" tabindex="{{tabF}}">/contact</a>
 </nav>
 </div>
+
+<!-- glass cursor (site-wide): one per page, moved by the pointer listener in curInit -->
+<span class="gbw gcur" ref="{{curRef}}" data-ic="expand" aria-hidden="true">
+<svg class="gbs" viewBox="0 0 160 160" style="opacity: 0.45"><ellipse cx="80" cy="112" rx="44" ry="13" fill="#1E1E1C" fill-opacity="0.11" filter="url(#grit)"></ellipse></svg>
+<span class="gbb">
+<span class="gb" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%203%20A47%2047%200%201%201%2049.99%203%20Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%203%20A47%2047%200%201%201%2049.99%203%20Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E')"><svg class="fog"><rect width="100%" height="100%" filter="url(#gfog)"></rect></svg></span>
+<span class="gic ic ic-expand" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M54%2030%20L58%2030%20Q60.5%2030%2059.78%2032.39%20L56.57%2043.11%20Q55.85%2045.5%2058.35%2045.5%20L68.85%2045.5%20Q71.35%2045.5%2070.63%2047.89%20L69.37%2052.11%20Q68.65%2054.5%2066.15%2054.5%20L55.65%2054.5%20Q53.15%2054.5%2052.43%2056.89%20L49.22%2067.61%20Q48.5%2070%2046%2070%20L42%2070%20Q39.5%2070%2040.22%2067.61%20L43.43%2056.89%20Q44.15%2054.5%2041.65%2054.5%20L31.15%2054.5%20Q28.65%2054.5%2029.37%2052.11%20L30.63%2047.89%20Q31.35%2045.5%2033.85%2045.5%20L44.35%2045.5%20Q46.85%2045.5%2047.57%2043.11%20L50.78%2032.39%20Q51.5%2030%2054%2030%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M54%2030%20L58%2030%20Q60.5%2030%2059.78%2032.39%20L56.57%2043.11%20Q55.85%2045.5%2058.35%2045.5%20L68.85%2045.5%20Q71.35%2045.5%2070.63%2047.89%20L69.37%2052.11%20Q68.65%2054.5%2066.15%2054.5%20L55.65%2054.5%20Q53.15%2054.5%2052.43%2056.89%20L49.22%2067.61%20Q48.5%2070%2046%2070%20L42%2070%20Q39.5%2070%2040.22%2067.61%20L43.43%2056.89%20Q44.15%2054.5%2041.65%2054.5%20L31.15%2054.5%20Q28.65%2054.5%2029.37%2052.11%20L30.63%2047.89%20Q31.35%2045.5%2033.85%2045.5%20L44.35%2045.5%20Q46.85%2045.5%2047.57%2043.11%20L50.78%2032.39%20Q51.5%2030%2054%2030%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E')"></span>
+<svg class="ico" viewBox="0 0 100 100"><g filter="url(#imp-raise)"><path d="M50 3 A47 47 0 1 1 49.99 3 Z" fill="none" stroke="#000" stroke-width="2.2"></path></g><g class="ic ic-expand" filter="url(#imp-etch)"><path d="M54 30 L58 30 Q60.5 30 59.78 32.39 L56.57 43.11 Q55.85 45.5 58.35 45.5 L68.85 45.5 Q71.35 45.5 70.63 47.89 L69.37 52.11 Q68.65 54.5 66.15 54.5 L55.65 54.5 Q53.15 54.5 52.43 56.89 L49.22 67.61 Q48.5 70 46 70 L42 70 Q39.5 70 40.22 67.61 L43.43 56.89 Q44.15 54.5 41.65 54.5 L31.15 54.5 Q28.65 54.5 29.37 52.11 L30.63 47.89 Q31.35 45.5 33.85 45.5 L44.35 45.5 Q46.85 45.5 47.57 43.11 L50.78 32.39 Q51.5 30 54 30 Z" fill="#000"></path></g></svg>
+</span>
+</span>
 
 <!-- expanded image (approved ux/ui expanded asset, ported from motel 6): flat off-white page, the poster at the largest size that fits (whole asset, never cropped), no caption, dark-glass ← → under the bottom-right corner step through the set and flip on click; a click anywhere else or esc closes -->
 <sc-if value="{{xOpen}}" hint-placeholder-val="false">
@@ -384,8 +403,33 @@ class Component extends DCLogic {
   }
 
 
-  componentDidMount() { this.mt = setTimeout(() => this.firstMeasure(), 400); this.flipInit(); window.addEventListener('keydown', this.onKey); }
-  componentWillUnmount() { clearTimeout(this.mt); if (this.flipH) document.removeEventListener('click', this.flipH, true); window.removeEventListener('keydown', this.onKey); }
+  // glass cursor (site-wide): one passive pointer listener, at most one write per frame (transform + on/off), no re-render.
+  // only where there is a real pointer; touch screens never start it
+  curInit() {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    this.ptrDraw = () => {
+      this.ptrRaf = 0; const c = this.curEl, p = this.ptr; if (!c || !p) return;
+      const ic = this.curIcon(p.target); if (ic) c.dataset.ic = ic;
+      c.classList.toggle('on', !!ic); c.style.transform = 'translate3d(' + p.x + 'px,' + p.y + 'px,0)';
+    };
+    const ask = () => { if (!this.ptrRaf) this.ptrRaf = requestAnimationFrame(this.ptrDraw); };
+    this.onPtr = (e) => { this.ptr = { x: e.clientX, y: e.clientY, target: e.target }; ask(); };
+    // scrolling moves the page under a still pointer: look again at what is under it
+    this.onPtrScroll = () => { const p = this.ptr; if (!p) return; p.target = document.elementFromPoint(p.x, p.y); ask(); };
+    this.onPtrOut = (e) => { if (!e.relatedTarget && this.curEl) this.curEl.classList.remove('on'); };
+    document.addEventListener('pointermove', this.onPtr, { passive: true });
+    document.addEventListener('scroll', this.onPtrScroll, { passive: true, capture: true });
+    document.addEventListener('mouseout', this.onPtrOut, { passive: true });
+  }
+  curStop() {
+    if (!this.onPtr) return;
+    document.removeEventListener('pointermove', this.onPtr); document.removeEventListener('scroll', this.onPtrScroll, true); document.removeEventListener('mouseout', this.onPtrOut);
+    cancelAnimationFrame(this.ptrRaf);
+  }
+  // which icon the cursor shows over an element ('' = the normal pointer)
+  curIcon(t) { return t && t.closest && t.closest('.xp') ? 'expand' : ''; }
+  componentDidMount() { this.curInit(); this.mt = setTimeout(() => this.firstMeasure(), 400); this.flipInit(); window.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { this.curStop(); clearTimeout(this.mt); if (this.flipH) document.removeEventListener('click', this.flipH, true); window.removeEventListener('keydown', this.onKey); }
   rng(seed) {
     let a = seed >>> 0;
     return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -513,8 +557,8 @@ class Component extends DCLogic {
         ];
         const O = [
           ['/_blob/7046990ec6917c1c2b3dc79f26e1ddcd', 'Dropbox scaffold wrap: keep the 30 drafts of your best man speech.'],
-          ['/_blob/14aec97263f536a9c6cf48a532c3725c', 'Dropbox corner building wrap: a wall of beach icons beside the line don’t let action cam footage of your ex at the getaway keep getting in your way.'],
-          ['/_blob/1c6e16710160feb2c41c7f8d54b66e46', 'Dropbox subway posters: those demo tracks from your college screamo band aren’t aging with grace, beside a square of music icons.'],
+          ['/_blob/b76a83409a051f85635f90acd36cf29e', 'Dropbox corner building wrap: a wall of beach icons beside the line don’t let action cam footage of your ex play games with your storage space.'],
+          ['/_blob/3b27d09e8b5491a8344bfa3882660b5a', 'Dropbox subway posters: those demo tracks of your college screamo band aren’t aging with grace, beside a square of music icons.'],
           ['/_blob/19435bb261d8b69a38c2dac05fc34668', 'Dropbox window posters: the video from your tarot card reading performance at the talent show is safely hidden away until you’re ready to remember, and the clips from your middle school rendition of Romeo and Juliet don’t cause any extra drama.']
         ];
         // the activation images (phones, museum rooms, iMac, podcast phone) expand together as their own set, in page order
@@ -559,6 +603,7 @@ class Component extends DCLogic {
       labelF: this.state.openF ? 'Close menu' : 'Open menu',
       toggleF: () => this.setState({ openF: !this.state.openF }),
       onScroll: this.onScroll, onMove: this.onMove, onLeave: this.onLeave,
+      curRef: this.curRef || (this.curRef = (el) => { this.curEl = el; }),
     };
   }
 }
