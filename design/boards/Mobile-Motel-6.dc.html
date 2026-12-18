@@ -26,7 +26,7 @@ a{color:#1E1E1C}a:hover{color:#000000}
 a:not(.xp,.fabX):focus-visible,button:not(.gb,.xp):focus-visible{position:relative;z-index:0}
 a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{content:"";position:absolute;left:-9px;right:-9px;top:-5px;bottom:-5px;z-index:-1;transform:skewX(-16.7deg);background:linear-gradient(180deg,rgba(255,255,255,0.72),rgba(255,255,255,0.36));backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);box-shadow:inset 0 1px 1px rgba(255,255,255,0.85),0 1px 10px rgba(30,30,28,0.12)}
 .xp:focus-visible,[tabindex]:not(a):not(button):focus-visible{box-shadow:0 14px 34px -8px rgba(30,30,28,0.38),0 2px 8px rgba(30,30,28,0.12)}
-.xp{display:block;padding:0;border:0;background:none;cursor:pointer}
+.xp{display:block;padding:0;border:0;background:none;cursor:zoom-in}
 /* glass buttons (lean · etched · thin ring, approved site-wide). The clear glass is the default; dark glass (.gv-dark, the carousel-arrow
    material, approved Nov 7) only changes the glass colours below, so its hover keeps the dark glass */
 :root{--gb-bg:linear-gradient(180deg,rgba(255,255,255,0.42),rgba(255,255,255,0.16));--gb-bg-hover:linear-gradient(180deg,rgba(255,255,255,0.26),rgba(255,255,255,0.06));--gb-shadow:inset 0 1px 3px rgba(255,255,255,0.32),inset 0 -2px 6px rgba(255,255,255,0.12);--gic-bg:linear-gradient(180deg,rgba(255,255,255,0.5),rgba(255,255,255,0.2))}
@@ -39,19 +39,10 @@ a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{conte
 .gic{position:absolute;inset:0;display:block;pointer-events:none;background:var(--gic-bg);backdrop-filter:blur(24px) saturate(1.1);-webkit-backdrop-filter:blur(24px) saturate(1.1);-webkit-mask-size:100% 100%;mask-size:100% 100%;transition:filter 160ms ease,background 260ms ease}
 .gv-dark{--gb-bg:linear-gradient(180deg,rgba(30,30,28,0.95),rgba(30,30,28,0.78));--gb-bg-hover:var(--gb-bg);--gb-shadow:inset 0 1px 2px rgba(255,255,255,0.25);--gic-bg:linear-gradient(180deg,rgba(30,30,28,0.97),rgba(30,30,28,0.82))}
 .gv-dark .ico{opacity:0.35}
-.gbw:hover .gb,.gcur .gb{filter:saturate(1.35) brightness(1.06);background:var(--gb-bg-hover)}
-.gbw:hover .gic,.gcur .gic{filter:saturate(1.3) brightness(1.08)}
-.gbw:hover .gbs,.gcur .gbs{opacity:0.8}
-/* glass cursor (site-wide, Dec 17, Ben; custom cursor /a from the ux/ui board): over anything that expands the pointer becomes a 64px
-   glass circle with the leaning expand +, trailing it slightly; over an open expanded view it shows the leaning minus (a click closes it). built to be cheap: one cursor per page, fixed, moved by one passive
-   pointer listener (one write per animation frame, transform only, no re-render); scroll re-checks what is under the pointer; only on
-   a mouse or trackpad (touch screens keep tapping as before). keyboard focus keeps the media focus shadow */
-.gbw.gcur{position:fixed;left:0;top:0;z-index:60;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;opacity:0;transition:opacity 200ms ease,transform 140ms cubic-bezier(.3,.7,.2,1);will-change:transform}
-.gcur.on{opacity:1}
-.gcur .ic{display:none}
-.gcur[data-ic="expand"] .ic-expand,.gcur[data-ic="collapse"] .ic-collapse{display:block}
+.gbw:hover .gb{filter:saturate(1.35) brightness(1.06);background:var(--gb-bg-hover)}
+.gbw:hover .gic{filter:saturate(1.3) brightness(1.08)}
+.gbw:hover .gbs{opacity:0.8}
 .xd{cursor:zoom-out}
-@media (hover: hover) and (pointer: fine){.xp,.xd{cursor:none}}
 .gbw:has(.gb:focus-visible){border-radius:50%;box-shadow:0 14px 34px -8px rgba(30,30,28,0.38),0 2px 8px rgba(30,30,28,0.12)}
 /* text links match the homepage words: grey, no underline, ink on hover */
 .tlk{color:#55554F;text-decoration:none;transition:color 200ms ease}
@@ -224,17 +215,6 @@ main img,main video,main a,main button,main section>div{max-width:100%}
 </div>
 
 
-<!-- glass cursor (site-wide): one per page, moved by the pointer listener in curInit -->
-<span class="gbw gcur" ref="{{curRef}}" data-ic="expand" aria-hidden="true">
-<svg class="gbs" viewBox="0 0 160 160" style="opacity: 0.45"><ellipse cx="80" cy="112" rx="44" ry="13" fill="#1E1E1C" fill-opacity="0.11" filter="url(#grit)"></ellipse></svg>
-<span class="gbb">
-<span class="gb" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%203%20A47%2047%200%201%201%2049.99%203%20Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%203%20A47%2047%200%201%201%2049.99%203%20Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E')"><svg class="fog"><rect width="100%" height="100%" filter="url(#gfog)"></rect></svg></span>
-<span class="gic ic ic-expand" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M54%2030%20L58%2030%20Q60.5%2030%2059.78%2032.39%20L56.57%2043.11%20Q55.85%2045.5%2058.35%2045.5%20L68.85%2045.5%20Q71.35%2045.5%2070.63%2047.89%20L69.37%2052.11%20Q68.65%2054.5%2066.15%2054.5%20L55.65%2054.5%20Q53.15%2054.5%2052.43%2056.89%20L49.22%2067.61%20Q48.5%2070%2046%2070%20L42%2070%20Q39.5%2070%2040.22%2067.61%20L43.43%2056.89%20Q44.15%2054.5%2041.65%2054.5%20L31.15%2054.5%20Q28.65%2054.5%2029.37%2052.11%20L30.63%2047.89%20Q31.35%2045.5%2033.85%2045.5%20L44.35%2045.5%20Q46.85%2045.5%2047.57%2043.11%20L50.78%2032.39%20Q51.5%2030%2054%2030%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M54%2030%20L58%2030%20Q60.5%2030%2059.78%2032.39%20L56.57%2043.11%20Q55.85%2045.5%2058.35%2045.5%20L68.85%2045.5%20Q71.35%2045.5%2070.63%2047.89%20L69.37%2052.11%20Q68.65%2054.5%2066.15%2054.5%20L55.65%2054.5%20Q53.15%2054.5%2052.43%2056.89%20L49.22%2067.61%20Q48.5%2070%2046%2070%20L42%2070%20Q39.5%2070%2040.22%2067.61%20L43.43%2056.89%20Q44.15%2054.5%2041.65%2054.5%20L31.15%2054.5%20Q28.65%2054.5%2029.37%2052.11%20L30.63%2047.89%20Q31.35%2045.5%2033.85%2045.5%20L44.35%2045.5%20Q46.85%2045.5%2047.57%2043.11%20L50.78%2032.39%20Q51.5%2030%2054%2030%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E')"></span>
-<span class="gic ic ic-collapse" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M33.85%2045.5%20L68.85%2045.5%20Q71.35%2045.5%2070.63%2047.89%20L69.37%2052.11%20Q68.65%2054.5%2066.15%2054.5%20L31.15%2054.5%20Q28.65%2054.5%2029.37%2052.11%20L30.63%2047.89%20Q31.35%2045.5%2033.85%2045.5%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M33.85%2045.5%20L68.85%2045.5%20Q71.35%2045.5%2070.63%2047.89%20L69.37%2052.11%20Q68.65%2054.5%2066.15%2054.5%20L31.15%2054.5%20Q28.65%2054.5%2029.37%2052.11%20L30.63%2047.89%20Q31.35%2045.5%2033.85%2045.5%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E')"></span>
-<svg class="ico" viewBox="0 0 100 100"><g filter="url(#imp-raise)"><path d="M50 3 A47 47 0 1 1 49.99 3 Z" fill="none" stroke="#000" stroke-width="2.2"></path></g><g class="ic ic-expand" filter="url(#imp-etch)"><path d="M54 30 L58 30 Q60.5 30 59.78 32.39 L56.57 43.11 Q55.85 45.5 58.35 45.5 L68.85 45.5 Q71.35 45.5 70.63 47.89 L69.37 52.11 Q68.65 54.5 66.15 54.5 L55.65 54.5 Q53.15 54.5 52.43 56.89 L49.22 67.61 Q48.5 70 46 70 L42 70 Q39.5 70 40.22 67.61 L43.43 56.89 Q44.15 54.5 41.65 54.5 L31.15 54.5 Q28.65 54.5 29.37 52.11 L30.63 47.89 Q31.35 45.5 33.85 45.5 L44.35 45.5 Q46.85 45.5 47.57 43.11 L50.78 32.39 Q51.5 30 54 30 Z" fill="#000"></path></g><g class="ic ic-collapse" filter="url(#imp-etch)"><path d="M33.85 45.5 L68.85 45.5 Q71.35 45.5 70.63 47.89 L69.37 52.11 Q68.65 54.5 66.15 54.5 L31.15 54.5 Q28.65 54.5 29.37 52.11 L30.63 47.89 Q31.35 45.5 33.85 45.5 Z" fill="#000"></path></g></svg>
-</span>
-</span>
-
 <!-- expanded image (approved ux/ui expanded asset; two separate sets: the three expandable stills, and the manifesto on its own with no arrows): the page goes flat off-white, the still sits centred at the largest size that fits, small caption bottom left. no close button: glass ← → just under the image's bottom-right corner step through the set (the row around them swallows clicks); a click anywhere else, image included, or esc closes. clean cut, no zoom -->
 <sc-if value="{{xOpen}}" hint-placeholder-val="false">
 <div class="xd" role="dialog" aria-modal="true" aria-label="Expanded image" onClick="{{xClose}}" style="position: fixed; inset: 0; z-index: 50; background: #F1F1EE; display: flex; align-items: center; justify-content: center">
@@ -294,37 +274,8 @@ class Component extends DCLogic {
     document.addEventListener('click', this.flipH, true);
   }
 
-  // glass cursor (site-wide): one passive pointer listener, at most one write per frame (transform + on/off), no re-render.
-  // only where there is a real pointer; touch screens never start it
-  curInit() {
-    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    this.ptrDraw = () => {
-      this.ptrRaf = 0; const c = this.curEl, p = this.ptr; if (!c || !p) return;
-      const ic = this.curIcon(p.target); if (ic) c.dataset.ic = ic;
-      c.classList.toggle('on', !!ic); c.style.transform = 'translate3d(' + p.x + 'px,' + p.y + 'px,0)';
-    };
-    const ask = () => { if (!this.ptrRaf) this.ptrRaf = requestAnimationFrame(this.ptrDraw); };
-    this.onPtr = (e) => { this.ptr = { x: e.clientX, y: e.clientY, target: e.target }; ask(); };
-    // scrolling moves the page under a still pointer: look again at what is under it
-    this.onPtrScroll = () => { const p = this.ptr; if (!p) return; p.target = document.elementFromPoint(p.x, p.y); ask(); };
-    this.onPtrOut = (e) => { if (!e.relatedTarget && this.curEl) this.curEl.classList.remove('on'); };
-    document.addEventListener('pointermove', this.onPtr, { passive: true });
-    document.addEventListener('scroll', this.onPtrScroll, { passive: true, capture: true });
-    document.addEventListener('mouseout', this.onPtrOut, { passive: true });
-  }
-  curStop() {
-    if (!this.onPtr) return;
-    document.removeEventListener('pointermove', this.onPtr); document.removeEventListener('scroll', this.onPtrScroll, true); document.removeEventListener('mouseout', this.onPtrOut);
-    cancelAnimationFrame(this.ptrRaf);
-  }
-  // which icon the cursor shows over an element ('' = the normal pointer): the + over anything that expands, the minus over an open expanded view (not its arrows)
-  curIcon(t) {
-    if (!t || !t.closest) return '';
-    if (t.closest('.xd')) return t.closest('.gv-dark') ? '' : 'collapse';
-    return t.closest('.xp') ? 'expand' : '';
-  }
-  componentDidMount() { this.curInit(); this.flipInit(); window.addEventListener('keydown', this.onKey); }
-  componentWillUnmount() { this.curStop(); if (this.flipH) document.removeEventListener('click', this.flipH, true); window.removeEventListener('keydown', this.onKey); }
+  componentDidMount() { this.flipInit(); window.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { if (this.flipH) document.removeEventListener('click', this.flipH, true); window.removeEventListener('keydown', this.onKey); }
   constructor(props) {
     super(props);
     // every page load (and every project switch in the mockup) gets a fresh random blob
@@ -506,7 +457,6 @@ class Component extends DCLogic {
       labelF: this.state.openF ? 'Close menu' : 'Open menu',
       toggleF: () => this.setState({ openF: !this.state.openF }),
       onScroll: this.onScroll, onMove: this.onMove, onLeave: this.onLeave,
-      curRef: this.curRef || (this.curRef = (el) => { this.curEl = el; }),
     };
   }
 }

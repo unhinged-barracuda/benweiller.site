@@ -23,10 +23,10 @@ a{color:#1E1E1C}a:hover{color:#000000}
 /* FOCUS (approved, site-wide): keyboard only, no outlines anywhere. words and small controls get a soft glass rectangle
    leaning at the lean angle behind them; media and glass buttons get a soft shadow that lifts them off the page */
 :focus-visible{outline:none}
-a:not(.xp,.fabX):focus-visible,button:not(.gb,.xp,.mv):focus-visible{position:relative;z-index:0}
-a:not(.xp):focus-visible::before,button:not(.gb,.xp,.mv):focus-visible::before{content:"";position:absolute;left:-9px;right:-9px;top:-5px;bottom:-5px;z-index:-1;transform:skewX(-16.7deg);background:linear-gradient(180deg,rgba(255,255,255,0.72),rgba(255,255,255,0.36));backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);box-shadow:inset 0 1px 1px rgba(255,255,255,0.85),0 1px 10px rgba(30,30,28,0.12)}
-.xp:focus-visible,.mv:focus-visible,[tabindex]:not(a):not(button):focus-visible{box-shadow:0 14px 34px -8px rgba(30,30,28,0.38),0 2px 8px rgba(30,30,28,0.12)}
-.xp{display:block;padding:0;border:0;background:none;cursor:pointer}
+a:not(.xp,.fabX):focus-visible,button:not(.gb,.xp):focus-visible{position:relative;z-index:0}
+a:not(.xp):focus-visible::before,button:not(.gb,.xp):focus-visible::before{content:"";position:absolute;left:-9px;right:-9px;top:-5px;bottom:-5px;z-index:-1;transform:skewX(-16.7deg);background:linear-gradient(180deg,rgba(255,255,255,0.72),rgba(255,255,255,0.36));backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);box-shadow:inset 0 1px 1px rgba(255,255,255,0.85),0 1px 10px rgba(30,30,28,0.12)}
+.xp:focus-visible,[tabindex]:not(a):not(button):focus-visible{box-shadow:0 14px 34px -8px rgba(30,30,28,0.38),0 2px 8px rgba(30,30,28,0.12)}
+.xp{display:block;padding:0;border:0;background:none;cursor:zoom-in}
 /* glass buttons (lean · etched · thin ring, approved site-wide). The clear glass is the default; dark glass (.gv-dark, the carousel-arrow
    material, approved Nov 7) only changes the glass colours below, so its hover keeps the dark glass */
 :root{--gb-bg:linear-gradient(180deg,rgba(255,255,255,0.42),rgba(255,255,255,0.16));--gb-bg-hover:linear-gradient(180deg,rgba(255,255,255,0.26),rgba(255,255,255,0.06));--gb-shadow:inset 0 1px 3px rgba(255,255,255,0.32),inset 0 -2px 6px rgba(255,255,255,0.12);--gic-bg:linear-gradient(180deg,rgba(255,255,255,0.5),rgba(255,255,255,0.2))}
@@ -39,22 +39,12 @@ a:not(.xp):focus-visible::before,button:not(.gb,.xp,.mv):focus-visible::before{c
 .gic{position:absolute;inset:0;display:block;pointer-events:none;background:var(--gic-bg);backdrop-filter:blur(24px) saturate(1.1);-webkit-backdrop-filter:blur(24px) saturate(1.1);-webkit-mask-size:100% 100%;mask-size:100% 100%;transition:filter 160ms ease,background 260ms ease}
 .gv-dark{--gb-bg:linear-gradient(180deg,rgba(30,30,28,0.95),rgba(30,30,28,0.78));--gb-bg-hover:var(--gb-bg);--gb-shadow:inset 0 1px 2px rgba(255,255,255,0.25);--gic-bg:linear-gradient(180deg,rgba(30,30,28,0.97),rgba(30,30,28,0.82))}
 .gv-dark .ico{opacity:0.35}
-.gbw:hover .gb,.gcur .gb{filter:saturate(1.35) brightness(1.06);background:var(--gb-bg-hover)}
-.gbw:hover .gic,.gcur .gic{filter:saturate(1.3) brightness(1.08)}
-.gbw:hover .gbs,.gcur .gbs{opacity:0.8}
-/* the manifesto film: click anywhere on it to pause or play; over it the glass cursor shows the leaning pause or play, and a click
-   flips it like the glass buttons. no containment or z-index on the wrapper, so the film's multiply blend still reaches the blob */
-.mv{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
-/* glass cursor (site-wide, Dec 17, Ben; custom cursor /a from the ux/ui board): over anything that expands the pointer becomes a 64px
-   glass circle with the leaning expand +, trailing it slightly; over an open expanded view it shows the leaning minus (a click closes it). built to be cheap: one cursor per page, fixed, moved by one passive
-   pointer listener (one write per animation frame, transform only, no re-render); scroll re-checks what is under the pointer; only on
-   a mouse or trackpad (touch screens keep tapping as before). keyboard focus keeps the media focus shadow */
-.gbw.gcur{position:fixed;left:0;top:0;z-index:60;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none;opacity:0;transition:opacity 200ms ease,transform 140ms cubic-bezier(.3,.7,.2,1);will-change:transform}
-.gcur.on{opacity:1}
-.gcur .ic{display:none}
-.gcur[data-ic="expand"] .ic-expand,.gcur[data-ic="collapse"] .ic-collapse,.gcur[data-ic="pause"] .ic-pause,.gcur[data-ic="play"] .ic-play{display:block}
+.gbw:hover .gb{filter:saturate(1.35) brightness(1.06);background:var(--gb-bg-hover)}
+.gbw:hover .gic{filter:saturate(1.3) brightness(1.08)}
+.gbw:hover .gbs{opacity:0.8}
 .xd{cursor:zoom-out}
-@media (hover: hover) and (pointer: fine){.xp,.mv,.xd{cursor:none}}
+.xd .xzi{cursor:zoom-in}
+.xz::-webkit-scrollbar{display:none}
 .gbw:has(.gb:focus-visible){border-radius:50%;box-shadow:0 14px 34px -8px rgba(30,30,28,0.38),0 2px 8px rgba(30,30,28,0.12)}
 /* text links match the homepage words: grey, no underline, ink on hover */
 .tlk{color:#55554F;text-decoration:none;transition:color 200ms ease}
@@ -162,9 +152,9 @@ main img,main video,main a,main button,main section>div{max-width:100%}
 <h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.4">/the roll sign</h2>
 <p style="margin: 0; font-size: 14px; line-height: 1.55">it’s high time we gave the walking man some wheels and set the masses free at every intersection.</p>
 </div>
-<!-- the roll sign: the gif (2 frames, ROLL / the walking man on wheels) with the signal, its arms, side box and the street post cut out onto transparency, as a looping animated webp, slowed to 2s per frame (user's call, no pause button). centred at half the column width. not expandable (user's call, Nov 20) -->
+<!-- the roll sign (Dec 18, Ben): his stacked US crossing signal on its post, full frame as he comped it (944 × 1224), as a looping animated webp with his gif's own timing: ROLL with the walking man on wheels (3s), dark (0.6s), the anti-pedestrian HEELYS lockup with the heely (3s), dark (0.6s). centred at half the column width. not expandable (user's call, Nov 20) -->
 <div style="display: flex; justify-content: center"><div style="display: flex; flex-direction: column; align-items: flex-end; width: 50%">
-<img src="/_blob/6e2c235954c93658996ed0c3b79e3ba4" alt="A pedestrian crossing signal on its street post that flashes ROLL, then a walking man on wheels" data-expand="false" style="display: block; width: 100%; height: auto; aspect-ratio: 1533 / 1336">
+<img src="/_blob/6332de6b679c7853f5075630b0ef0494" alt="A pedestrian crossing signal on its street post: the top lamp reads ROLL over a walking man on wheels, then the anti-pedestrian Heelys lockup over a heely" data-expand="false" style="display: block; width: 100%; height: auto; aspect-ratio: 944 / 1224">
 </div></div>
 </section>
 
@@ -180,11 +170,9 @@ main img,main video,main a,main button,main section>div{max-width:100%}
 <!-- manifesto: title, the looping stop-motion film at full column width, then the nine posters in a row -->
 <section aria-label="Manifesto" style="padding-top: 64px">
 <h2 style="margin: 0 0 32px; font-size: 16px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.4">/manifesto</h2>
-<!-- the manifesto (Dec 17, Ben): the stop-motion loop at full column width, playing on its own on a silent loop; click it to pause or play (over it the glass cursor shows pause or play, and flips on click). its empty paper above and below is cropped off (1080 × 760 from the 4:5 film): it sits just under the title, with half the old space between the lockup and the student-campaign line; on the phone the box also trims the film's last bit of paper so that space comes down too. its paper ground is lifted to pure white so a multiply blend lets the page and the blob show through. reduced motion: it holds on its first frame -->
-<button class="mv" type="button" onClick="{{manT}}" aria-label="{{manLabel}}" data-playing="{{manOn}}">
+<!-- the manifesto (Dec 17, Ben): the stop-motion loop at full column width, playing on its own on a silent loop; its empty paper above and below is cropped off (1080 × 760 from the 4:5 film): it sits just under the title, with half the old space between the lockup and the student-campaign line; on the phone the box also trims the film's last bit of paper so that space comes down too. its paper ground is lifted to pure white so a multiply blend lets the page and the blob show through. reduced motion: it holds on its first frame -->
 <video ref="{{manV}}" src="/_blob/b04748672c0a6af13fea45ec9d38f89a" poster="/_blob/b83e5d1e72343f06983a247a700c4413" autoplay muted loop playsinline preload="auto" role="img" aria-label="Heelys manifesto, stop-motion: lines like Never concede to the walking man and Mundanity is not an option appear in turn over colour blocks, ending on the anti-pedestrian Heelys spray mark" style="display: block; width: 100%; height: auto; aspect-ratio: 1080 / 720; object-fit: cover; object-position: top; mix-blend-mode: multiply"></video>
-</button>
-<!-- the manifesto posters (Dec 17, Ben): all nine colourways in one row across the column (beige first, Dec 17), 64px under the film. their paper ground is lifted to pure white and multiplied like the film, so only the colour block and type sit on the page. each expands in the usual way, the arrows stepping through the nine; over a poster the glass cursor shows the expand + -->
+<!-- the manifesto posters (Dec 17, Ben): all nine colourways in one row across the column (beige first, Dec 17), 64px under the film. their paper ground is lifted to pure white and multiplied like the film, so only the colour block and type sit on the page. each expands in the usual way, the arrows stepping through the nine -->
 <div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; margin-top: 64px">
 <button class="xp" type="button" onClick="{{po0}}" aria-label="Expand: the beige manifesto poster" data-expand="true" style="width: 100%"><img src="/_blob/11c105fbbe9aa2a1bd5cc16b533d76fb" alt="Heelys manifesto poster, beige: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys." style="display: block; width: 100%; height: auto; aspect-ratio: 2700 / 3870; mix-blend-mode: multiply"></button>
 <button class="xp" type="button" onClick="{{po1}}" aria-label="Expand: the olive manifesto poster" data-expand="true" style="width: 100%"><img src="/_blob/67bb3404ca35da802c5e6bc6b7f600ac" alt="Heelys manifesto poster, olive: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys." style="display: block; width: 100%; height: auto; aspect-ratio: 2700 / 3870; mix-blend-mode: multiply"></button>
@@ -226,24 +214,11 @@ main img,main video,main a,main button,main section>div{max-width:100%}
 </div>
 
 
-<!-- glass cursor (site-wide): one per page, moved by the pointer listener in curInit -->
-<span class="gbw gcur" ref="{{curRef}}" data-ic="expand" aria-hidden="true">
-<svg class="gbs" viewBox="0 0 160 160" style="opacity: 0.45"><ellipse cx="80" cy="112" rx="44" ry="13" fill="#1E1E1C" fill-opacity="0.11" filter="url(#grit)"></ellipse></svg>
-<span class="gbb">
-<span class="gb" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%203%20A47%2047%200%201%201%2049.99%203%20Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%203%20A47%2047%200%201%201%2049.99%203%20Z%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E')"><svg class="fog"><rect width="100%" height="100%" filter="url(#gfog)"></rect></svg></span>
-<span class="gic ic ic-expand" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M54%2030%20L58%2030%20Q60.5%2030%2059.78%2032.39%20L56.57%2043.11%20Q55.85%2045.5%2058.35%2045.5%20L68.85%2045.5%20Q71.35%2045.5%2070.63%2047.89%20L69.37%2052.11%20Q68.65%2054.5%2066.15%2054.5%20L55.65%2054.5%20Q53.15%2054.5%2052.43%2056.89%20L49.22%2067.61%20Q48.5%2070%2046%2070%20L42%2070%20Q39.5%2070%2040.22%2067.61%20L43.43%2056.89%20Q44.15%2054.5%2041.65%2054.5%20L31.15%2054.5%20Q28.65%2054.5%2029.37%2052.11%20L30.63%2047.89%20Q31.35%2045.5%2033.85%2045.5%20L44.35%2045.5%20Q46.85%2045.5%2047.57%2043.11%20L50.78%2032.39%20Q51.5%2030%2054%2030%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M54%2030%20L58%2030%20Q60.5%2030%2059.78%2032.39%20L56.57%2043.11%20Q55.85%2045.5%2058.35%2045.5%20L68.85%2045.5%20Q71.35%2045.5%2070.63%2047.89%20L69.37%2052.11%20Q68.65%2054.5%2066.15%2054.5%20L55.65%2054.5%20Q53.15%2054.5%2052.43%2056.89%20L49.22%2067.61%20Q48.5%2070%2046%2070%20L42%2070%20Q39.5%2070%2040.22%2067.61%20L43.43%2056.89%20Q44.15%2054.5%2041.65%2054.5%20L31.15%2054.5%20Q28.65%2054.5%2029.37%2052.11%20L30.63%2047.89%20Q31.35%2045.5%2033.85%2045.5%20L44.35%2045.5%20Q46.85%2045.5%2047.57%2043.11%20L50.78%2032.39%20Q51.5%2030%2054%2030%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E')"></span>
-<span class="gic ic ic-pause" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M43.7%2030%20L49.3%2030%20Q51.5%2030%2050.87%2032.11%20L40.13%2067.89%20Q39.5%2070%2037.3%2070%20L31.7%2070%20Q29.5%2070%2030.13%2067.89%20L40.87%2032.11%20Q41.5%2030%2043.7%2030%20Z%20M62.7%2030%20L68.3%2030%20Q70.5%2030%2069.87%2032.11%20L59.13%2067.89%20Q58.5%2070%2056.3%2070%20L50.7%2070%20Q48.5%2070%2049.13%2067.89%20L59.87%2032.11%20Q60.5%2030%2062.7%2030%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M43.7%2030%20L49.3%2030%20Q51.5%2030%2050.87%2032.11%20L40.13%2067.89%20Q39.5%2070%2037.3%2070%20L31.7%2070%20Q29.5%2070%2030.13%2067.89%20L40.87%2032.11%20Q41.5%2030%2043.7%2030%20Z%20M62.7%2030%20L68.3%2030%20Q70.5%2030%2069.87%2032.11%20L59.13%2067.89%20Q58.5%2070%2056.3%2070%20L50.7%2070%20Q48.5%2070%2049.13%2067.89%20L59.87%2032.11%20Q60.5%2030%2062.7%2030%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E')"></span>
-<span class="gic ic ic-play" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M43.14%2032.87%20Q44%2030%2046.38%2031.83%20L67.62%2048.17%20Q70%2050%2067.35%2051.40%20L34.65%2068.60%20Q32%2070%2032.86%2067.13%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M43.14%2032.87%20Q44%2030%2046.38%2031.83%20L67.62%2048.17%20Q70%2050%2067.35%2051.40%20L34.65%2068.60%20Q32%2070%2032.86%2067.13%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E')"></span>
-<span class="gic ic ic-collapse" style="-webkit-mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M33.85%2045.5%20L68.85%2045.5%20Q71.35%2045.5%2070.63%2047.89%20L69.37%2052.11%20Q68.65%2054.5%2066.15%2054.5%20L31.15%2054.5%20Q28.65%2054.5%2029.37%2052.11%20L30.63%2047.89%20Q31.35%2045.5%2033.85%2045.5%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E'); mask-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M33.85%2045.5%20L68.85%2045.5%20Q71.35%2045.5%2070.63%2047.89%20L69.37%2052.11%20Q68.65%2054.5%2066.15%2054.5%20L31.15%2054.5%20Q28.65%2054.5%2029.37%2052.11%20L30.63%2047.89%20Q31.35%2045.5%2033.85%2045.5%20Z%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E')"></span>
-<svg class="ico" viewBox="0 0 100 100"><g filter="url(#imp-raise)"><path d="M50 3 A47 47 0 1 1 49.99 3 Z" fill="none" stroke="#000" stroke-width="2.2"></path></g><g class="ic ic-expand" filter="url(#imp-etch)"><path d="M54 30 L58 30 Q60.5 30 59.78 32.39 L56.57 43.11 Q55.85 45.5 58.35 45.5 L68.85 45.5 Q71.35 45.5 70.63 47.89 L69.37 52.11 Q68.65 54.5 66.15 54.5 L55.65 54.5 Q53.15 54.5 52.43 56.89 L49.22 67.61 Q48.5 70 46 70 L42 70 Q39.5 70 40.22 67.61 L43.43 56.89 Q44.15 54.5 41.65 54.5 L31.15 54.5 Q28.65 54.5 29.37 52.11 L30.63 47.89 Q31.35 45.5 33.85 45.5 L44.35 45.5 Q46.85 45.5 47.57 43.11 L50.78 32.39 Q51.5 30 54 30 Z" fill="#000"></path></g><g class="ic ic-pause" filter="url(#imp-etch)"><path d="M43.7 30 L49.3 30 Q51.5 30 50.87 32.11 L40.13 67.89 Q39.5 70 37.3 70 L31.7 70 Q29.5 70 30.13 67.89 L40.87 32.11 Q41.5 30 43.7 30 Z M62.7 30 L68.3 30 Q70.5 30 69.87 32.11 L59.13 67.89 Q58.5 70 56.3 70 L50.7 70 Q48.5 70 49.13 67.89 L59.87 32.11 Q60.5 30 62.7 30 Z" fill="#000"></path></g><g class="ic ic-play" filter="url(#imp-etch)"><path d="M43.14 32.87 Q44 30 46.38 31.83 L67.62 48.17 Q70 50 67.35 51.40 L34.65 68.60 Q32 70 32.86 67.13 Z" fill="#000"></path></g><g class="ic ic-collapse" filter="url(#imp-etch)"><path d="M33.85 45.5 L68.85 45.5 Q71.35 45.5 70.63 47.89 L69.37 52.11 Q68.65 54.5 66.15 54.5 L31.15 54.5 Q28.65 54.5 29.37 52.11 L30.63 47.89 Q31.35 45.5 33.85 45.5 Z" fill="#000"></path></g></svg>
-</span>
-</span>
-
-<!-- expanded still (approved ux/ui expanded asset): the page goes flat off-white, the still sits centred at the largest size that fits, small caption bottom left. no close button: glass ← → just under the image's bottom-right corner step through the set (the row around them swallows clicks); a click anywhere else, image included, or esc closes. clean cut, no zoom -->
+<!-- expanded still (approved ux/ui expanded asset): the page goes flat off-white, the still sits centred at the largest size that fits, small caption bottom left. no close button: glass ← → just under the image's bottom-right corner step through the set (the row around them swallows clicks); a click anywhere else, image included, or esc closes. clean cut. the manifesto posters have one more level (Dec 17, Ben): a click on the poster zooms it to 2.2× the screen width, panned with a finger; a click anywhere or esc steps back to the whole poster, the arrows step on at the whole size -->
 <sc-if value="{{xOpen}}" hint-placeholder-val="false">
 <div class="xd" role="dialog" aria-modal="true" aria-label="Expanded still" onClick="{{xClose}}" style="position: fixed; inset: 0; z-index: 50; background: #F1F1EE; display: flex; align-items: center; justify-content: center">
 <div style="display: flex; flex-direction: column; align-items: flex-end">
-<img src="{{xCur.src}}" alt="{{xCur.alt}}" style="mix-blend-mode: {{xCur.blend}}; display: block; max-width: calc(100vw - 32px); max-height: calc(100vh - 156px); object-fit: contain">
+<img class="{{xCur.zc}}" src="{{xCur.src}}" alt="{{xCur.alt}}" onClick="{{xZoom}}" style="mix-blend-mode: {{xCur.blend}}; display: block; max-width: calc(100vw - 32px); max-height: calc(100vh - 156px); object-fit: contain">
 <div class="gv-dark" onClick="{{xStop}}" style="display: flex; gap: 10px; margin: 18px -2px 0 0; padding: 6px 0 6px 12px; cursor: default">
 <span class="gbw" style="width: 48px; height: 48px" onClick="{{xPrev}}">
 <svg class="gbs" viewBox="0 0 160 160" aria-hidden="true" style="opacity: 0.45"><ellipse cx="80" cy="112" rx="44" ry="13" fill="#1E1E1C" fill-opacity="0.11" filter="url(#grit)"></ellipse></svg>
@@ -263,6 +238,12 @@ main img,main video,main a,main button,main section>div{max-width:100%}
 </span>
 </div>
 </div>
+<!-- the poster, one level closer: its own scrolling layer over the expanded view; a click anywhere on it steps back -->
+<sc-if value="{{xZoomed}}" hint-placeholder-val="false">
+<div class="xz" ref="{{xzRef}}" onClick="{{xUnzoom}}" onMouseMove="{{xPan}}" style="position: fixed; inset: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; background: #F1F1EE">
+<img src="{{xCur.zsrc}}" alt="{{xCur.alt}}" style="mix-blend-mode: multiply; display: block; width: 220vw; height: auto; aspect-ratio: 2700 / 3870; margin: 16px">
+</div>
+</sc-if>
 </div>
 </sc-if>
 </div>
@@ -285,8 +266,8 @@ class Component extends DCLogic {
     };
     this.flipH = (e) => {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const t = e.target && e.target.closest ? e.target.closest('.gbw,.card,.mv') : null; if (!t) return;
-      const g = t.classList.contains('gbw') ? t : (t.querySelector('.gbw') || (t.classList.contains('mv') ? this.curEl : null)); if (!g) return;
+      const t = e.target && e.target.closest ? e.target.closest('.gbw,.card') : null; if (!t) return;
+      const g = t.classList.contains('gbw') ? t : t.querySelector('.gbw'); if (!g) return;
       const host = g.querySelector('[aria-label]') || g.closest('[aria-label]');
       const lbl = ((host && host.getAttribute('aria-label')) || '').toLowerCase();
       const dir = /prev/.test(lbl) ? 'l' : (/next/.test(lbl) ? 'r' : 'd');
@@ -296,44 +277,13 @@ class Component extends DCLogic {
     document.addEventListener('click', this.flipH, true);
   }
 
-  // glass cursor (site-wide): one passive pointer listener, at most one write per frame (transform + on/off), no re-render.
-  // only where there is a real pointer; touch screens never start it
-  curInit() {
-    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    this.ptrDraw = () => {
-      this.ptrRaf = 0; const c = this.curEl, p = this.ptr; if (!c || !p) return;
-      const ic = this.curIcon(p.target); if (ic) c.dataset.ic = ic;
-      c.classList.toggle('on', !!ic); c.style.transform = 'translate3d(' + p.x + 'px,' + p.y + 'px,0)';
-    };
-    const ask = () => { if (!this.ptrRaf) this.ptrRaf = requestAnimationFrame(this.ptrDraw); };
-    this.onPtr = (e) => { this.ptr = { x: e.clientX, y: e.clientY, target: e.target }; ask(); };
-    // scrolling moves the page under a still pointer: look again at what is under it
-    this.onPtrScroll = () => { const p = this.ptr; if (!p) return; p.target = document.elementFromPoint(p.x, p.y); ask(); };
-    this.onPtrOut = (e) => { if (!e.relatedTarget && this.curEl) this.curEl.classList.remove('on'); };
-    document.addEventListener('pointermove', this.onPtr, { passive: true });
-    document.addEventListener('scroll', this.onPtrScroll, { passive: true, capture: true });
-    document.addEventListener('mouseout', this.onPtrOut, { passive: true });
-  }
-  curStop() {
-    if (!this.onPtr) return;
-    document.removeEventListener('pointermove', this.onPtr); document.removeEventListener('scroll', this.onPtrScroll, true); document.removeEventListener('mouseout', this.onPtrOut);
-    cancelAnimationFrame(this.ptrRaf);
-  }
-  // which icon the cursor shows over an element ('' = the normal pointer): the + over anything that expands, the minus over an open expanded view (not its arrows), pause / play over the manifesto film
-  curIcon(t) {
-    if (!t || !t.closest) return '';
-    if (t.closest('.xd')) return t.closest('.gv-dark') ? '' : 'collapse';
-    if (t.closest('.mv')) return this.state.mPlay ? 'pause' : 'play';
-    return t.closest('.xp') ? 'expand' : '';
-  }
-  componentDidMount() { this.curInit(); this.flipInit(); this.onKey = (e) => { const xi = this.state.xi; if (xi < 0) return; const n = this.state.xs === 'posters' ? 9 : 5; if (e.key === 'Escape') this.setState({ xi: -1 }); else if (e.key === 'ArrowRight') this.setState({ xi: (xi + 1) % n }); else if (e.key === 'ArrowLeft') this.setState({ xi: (xi + n - 1) % n }); }; window.addEventListener('keydown', this.onKey); }
-  componentWillUnmount() { this.curStop(); if (this.flipH) document.removeEventListener('click', this.flipH, true); window.removeEventListener('keydown', this.onKey); }
+  componentDidMount() { this.flipInit(); this.onKey = (e) => { const xi = this.state.xi; if (xi < 0) return; const n = this.state.xs === 'posters' ? 9 : 5; if (e.key === 'Escape') this.setState(this.state.xz ? { xz: 0 } : { xi: -1 }); else if (e.key === 'ArrowRight') this.setState({ xi: (xi + 1) % n, xz: 0 }); else if (e.key === 'ArrowLeft') this.setState({ xi: (xi + n - 1) % n, xz: 0 }); }; window.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { if (this.flipH) document.removeEventListener('click', this.flipH, true); window.removeEventListener('keydown', this.onKey); }
   constructor(props) {
     super(props);
     // every page load (and every project switch in the mockup) gets a fresh random blob
-    this.state = { proj: 0, sy: 0, sp: 0, mx: 0, my: 0, seed: Math.floor(Math.random() * 1e9), xs: 'stills', xi: -1, mw: 0 };
+    this.state = { proj: 0, sy: 0, sp: 0, mx: 0, my: 0, seed: Math.floor(Math.random() * 1e9), xs: 'stills', xi: -1, xz: 0, mw: 0 };
     this.reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.state.mPlay = !this.reduce;
     this.pending = false;
     this.onScroll = (e) => {
       // sticky "///": shows once the header (about 90px) has scrolled away; closes its words when you're back at the top
@@ -473,33 +423,37 @@ class Component extends DCLogic {
           ['/_blob/1d48200e471b07397f2a5e61fb20feb3', 'Heelys shop-window poster: Roll towards the future, don’t walk in the past.'],
           ['/_blob/5c8f3fa319f78bbc02d2c9cfeffa4ac3', 'Heelys poster pasted on a graffitied shopfront door: Boring is a state of being, so don’t be.']
         ];
-        // the manifesto posters: their own set in the expanded view (update n in onKey if the count changes)
+        // the manifesto posters: their own set in the expanded view (update n in onKey if the count changes); each with its full-size file, loaded only when zoomed
         const PO = [
-          ['/_blob/11c105fbbe9aa2a1bd5cc16b533d76fb', 'Heelys manifesto poster, beige: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.'],
-          ['/_blob/67bb3404ca35da802c5e6bc6b7f600ac', 'Heelys manifesto poster, olive: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.'],
-          ['/_blob/37065a5349f029504acb64bedb12e8b9', 'Heelys manifesto poster, green: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.'],
-          ['/_blob/5817e4aa79dbdb6b736bc6cc1b0911bd', 'Heelys manifesto poster, lavender: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.'],
-          ['/_blob/d4a63436b84d0ba3215089c315479e9f', 'Heelys manifesto poster, ochre: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.'],
-          ['/_blob/e82baf0d5c1022673f007b02f2f26d67', 'Heelys manifesto poster, red: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.'],
-          ['/_blob/43052fed6a7a852e5ec43bd6d8fb7c96', 'Heelys manifesto poster, sky: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.'],
-          ['/_blob/cbe518fd424263075b97ac134d90ad04', 'Heelys manifesto poster, slate: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.'],
-          ['/_blob/e8f4ee9ea4da5474e795f7b0c93802b7', 'Heelys manifesto poster, terracotta: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.']
+          ['/_blob/11c105fbbe9aa2a1bd5cc16b533d76fb', 'Heelys manifesto poster, beige: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.', '/_blob/f79d0b6d55160a63a908e54d35affeda'],
+          ['/_blob/67bb3404ca35da802c5e6bc6b7f600ac', 'Heelys manifesto poster, olive: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.', '/_blob/f6a32a840e05d82a5a78ca83fb828de4'],
+          ['/_blob/37065a5349f029504acb64bedb12e8b9', 'Heelys manifesto poster, green: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.', '/_blob/3ff157089576edc7d995173a3d45b39b'],
+          ['/_blob/5817e4aa79dbdb6b736bc6cc1b0911bd', 'Heelys manifesto poster, lavender: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.', '/_blob/faac900d7f25fbfbcaa403c3c1fba10f'],
+          ['/_blob/d4a63436b84d0ba3215089c315479e9f', 'Heelys manifesto poster, ochre: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.', '/_blob/9069b8942d8f2dc32a9a707319f0be87'],
+          ['/_blob/e82baf0d5c1022673f007b02f2f26d67', 'Heelys manifesto poster, red: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.', '/_blob/d5a03b3ceec829ab059ebc117261503d'],
+          ['/_blob/43052fed6a7a852e5ec43bd6d8fb7c96', 'Heelys manifesto poster, sky: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.', '/_blob/43a8bc0a613bdd3b2ac78608196b4079'],
+          ['/_blob/cbe518fd424263075b97ac134d90ad04', 'Heelys manifesto poster, slate: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.', '/_blob/44de072ebe3e9d3b74d1037b141d21fb'],
+          ['/_blob/e8f4ee9ea4da5474e795f7b0c93802b7', 'Heelys manifesto poster, terracotta: Never concede to the walking man… Don’t walk. Roll. You’re more than pedestrian. Anti-pedestrian Heelys.', '/_blob/c338726e31aa4e54a32236247e641b7a']
         ];
         const pf = this.state.xs === 'posters', S = pf ? PO : X;
         const xi = this.state.xi, n = S.length, o = {};
         X.forEach((x, j) => { o['so' + j] = () => this.setState({ xs: 'stills', xi: j }); });
         PO.forEach((x, j) => { o['po' + j] = () => this.setState({ xs: 'posters', xi: j }); });
-        o.manV = (el) => { this.manEl = el; if (!el) return; el.muted = true; if (!this.state.mPlay) el.pause(); };
-        o.manT = () => { const el = this.manEl, on = !this.state.mPlay; if (el) { if (on) el.play(); else el.pause(); } this.setState({ mPlay: on }); if (this.curEl) this.curEl.dataset.ic = on ? 'pause' : 'play'; };
-        o.manOn = this.state.mPlay ? 'true' : 'false';
-        o.manLabel = this.state.mPlay ? 'Pause the manifesto film' : 'Play the manifesto film';
+        o.manV = (el) => { this.manEl = el; if (!el) return; el.muted = true; if (this.reduce) el.pause(); };
         const cur = S[Math.max(0, Math.min(n - 1, xi))];
         o.xOpen = xi >= 0;
-        o.xCur = { src: cur[0], alt: cur[1], cap: 'HEELYS /anti-pedestrian · ' + (pf ? 'poster ' : 'still ') + String(Math.max(0, xi) + 1).padStart(2, '0'), blend: pf ? 'multiply' : 'normal' };
-        o.xClose = () => this.setState({ xi: -1 });
+        o.xCur = { src: cur[0], alt: cur[1], cap: 'HEELYS /anti-pedestrian · ' + (pf ? 'poster ' : 'still ') + String(Math.max(0, xi) + 1).padStart(2, '0'), blend: pf ? 'multiply' : 'normal', zc: pf ? 'xzi' : '', zsrc: pf ? cur[2] : '' };
+        o.xClose = () => this.setState({ xi: -1, xz: 0 });
+        // posters only: one more level of zoom. it opens where it was clicked (the click's place on the screen sets the scroll)
+        o.xZoom = (e) => { if (!pf) return; if (e && e.stopPropagation) e.stopPropagation(); this.zAt = e ? { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight } : { x: 0.5, y: 0.5 }; this.setState({ xz: 1 }); };
+        o.xUnzoom = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ xz: 0 }); };
+        o.xZoomed = pf && this.state.xz === 1;
+        // the pointer's height on the screen sets how far down the zoomed poster is shown (mouse only; the wheel and a finger scroll it too)
+        o.xPan = (e) => { const z = e.currentTarget; z.scrollTop = (e.clientY / window.innerHeight) * (z.scrollHeight - z.clientHeight); };
+        o.xzRef = this.xzRef || (this.xzRef = (el) => { this.zEl = el; if (!el) return; const a = this.zAt || { x: 0.5, y: 0.5 }; el.scrollTop = a.y * (el.scrollHeight - el.clientHeight); el.scrollLeft = a.x * (el.scrollWidth - el.clientWidth); });
         o.xStop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
-        o.xPrev = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ xi: (this.state.xi + n - 1) % n }); };
-        o.xNext = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ xi: (this.state.xi + 1) % n }); };
+        o.xPrev = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ xi: (this.state.xi + n - 1) % n, xz: 0 }); };
+        o.xNext = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ xi: (this.state.xi + 1) % n, xz: 0 }); };
         return o;
       })(),
       brand: pr.brand, campaign: pr.campaign, sep: ' /',
@@ -510,7 +464,6 @@ class Component extends DCLogic {
       labelF: this.state.openF ? 'Close menu' : 'Open menu',
       toggleF: () => this.setState({ openF: !this.state.openF }),
       onScroll: this.onScroll, onMove: this.onMove, onLeave: this.onLeave,
-      curRef: this.curRef || (this.curRef = (el) => { this.curEl = el; }),
     };
   }
 }
