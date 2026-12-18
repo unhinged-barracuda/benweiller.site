@@ -139,7 +139,7 @@ function compileNode(node, svgParent) {
     else if (BOOL.has(name)) statics[name] = v === '' || v === name.toLowerCase() || v === 'true';
     else statics[name] = v;
   }
-  if (tag === 'video' && statics.muted) statics.defaultMuted = true;
+  const mutedVideo = tag === 'video' && !!statics.muted;
   const src = tag === 'template' ? node.content : node;
   const kids = compileChildren(src, svg && !inForeign);
   // images in an expanded view (role=dialog) are shown as large as the window: they take the full-size copy
@@ -154,9 +154,19 @@ function compileNode(node, svgParent) {
       props[k] = val;
     }
     if (tag === 'img') sizeImg(props, inDialog);
+    if (mutedVideo) props.ref = withMutedAttr(props.ref);
     const ch = kids.map((k) => k(scope));
     return React.createElement(elTag, props, ...ch);
   };
+}
+
+// ---------- muted videos ----------
+// React sets a video's `muted` as a property only, never the attribute, and Safari decides whether a muted video
+// may autoplay from the attribute. So a muted video writes it (defaultMuted mirrors the attribute) as it mounts,
+// before its media starts loading, then hands the element on to the board's own ref, if it has one.
+const setMutedAttr = (el) => { if (el) el.defaultMuted = true; };
+function withMutedAttr(ref) {
+  return typeof ref === 'function' ? (el) => { setMutedAttr(el); return ref(el); } : setMutedAttr;
 }
 
 // ---------- images: load as they come near the screen, and let phones pick a smaller copy ----------
